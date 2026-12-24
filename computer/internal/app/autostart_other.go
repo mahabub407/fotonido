@@ -14,7 +14,7 @@ func desktopPath() string {
 		home, _ := os.UserHomeDir()
 		dir = filepath.Join(home, ".config")
 	}
-	return filepath.Join(dir, "autostart", "keepmyphotos.desktop")
+	return filepath.Join(dir, "autostart", "fotonido.desktop")
 }
 
 // AutostartEnabled reports whether the app starts when the user signs in.
@@ -37,7 +37,7 @@ func SetAutostart(on bool) error {
 		return err
 	}
 	q := `"` + strings.ReplaceAll(exe, `"`, `\"`) + `"`
-	entry := "[Desktop Entry]\nType=Application\nName=Keep My Photos\nExec=" + q + " --background\nX-GNOME-Autostart-enabled=true\n"
+	entry := "[Desktop Entry]\nType=Application\nName=Fotonido\nExec=" + q + " --background\nX-GNOME-Autostart-enabled=true\n"
 	if err := os.MkdirAll(filepath.Dir(desktopPath()), 0o755); err != nil {
 		return err
 	}

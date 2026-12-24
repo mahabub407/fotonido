@@ -47,9 +47,9 @@ type Config struct {
 // DefaultConfigDir is where settings, the certificate and the log live.
 func DefaultConfigDir() string {
 	if d, err := os.UserConfigDir(); err == nil {
-		return filepath.Join(d, "KeepMyPhotos")
+		return filepath.Join(d, "Fotonido")
 	}
-	return filepath.Join(os.TempDir(), "KeepMyPhotos")
+	return filepath.Join(os.TempDir(), "Fotonido")
 }
 
 // DefaultBackupDir is Pictures/Phone Backup in the user's home folder.

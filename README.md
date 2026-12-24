@@ -1,4 +1,4 @@
-# Keep My Photos
+# Fotonido
 
 **Free photo backup from your phone to a computer you already own, over home Wi-Fi.
 No account, no cloud, no monthly fee. Android and iPhone. Works in 33 languages.**
@@ -8,7 +8,7 @@ delete photos to make space, and when a phone breaks or is stolen the photos are
 storage costs money every month. The free do-it-yourself options need a home server (Immich), six
 technical steps and Android only (Syncthing), or sending files by hand each time (LocalSend).
 
-Keep My Photos is two small programs:
+Fotonido is two small programs:
 
 - **On the computer** (Windows, Mac or Linux): one file you double-click. It shows a QR code
   and saves photos into `Pictures/Phone Backup/<phone name>/<year>/<year-month>/`, as the
@@ -38,7 +38,7 @@ check by a native speaker: corrections are welcome in `computer/internal/app/web
    [Releases](../../releases) page and open it. A page with a QR code opens in your browser.
 2. On your phone, on the same Wi-Fi, point the camera at the QR code.
 3. Tap **Connect**, then **Back up my photos**. Or install the Android app
-   (`KeepMyPhotos-Android.apk` from Releases), open it and tap **Scan the code on my computer**.
+   (`Fotonido-Android.apk` from Releases), open it and tap **Scan the code on my computer**.
 
 ## How it keeps your photos safe
 
@@ -95,7 +95,7 @@ check by a native speaker: corrections are welcome in `computer/internal/app/web
 
 ```bash
 tools/package.sh v0.1.0            # computer downloads for every system, into dist/
-cd computer && go build -o ../dist/keepmyphotos-test .   # needed by the app's tests
+cd computer && go build -o ../dist/fotonido-test .   # needed by the app's tests
 cd phone-app && flutter test && flutter build apk --release
 ```
 

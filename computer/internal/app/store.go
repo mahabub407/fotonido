@@ -94,7 +94,7 @@ func OpenStore(root string) (*Store, error) {
 	}
 	s := &Store{
 		root:      abs,
-		meta:      filepath.Join(abs, ".keepmyphotos"),
+		meta:      filepath.Join(abs, ".fotonido"),
 		byHash:    map[string]*Entry{},
 		bySig:     map[string]string{},
 		uploads:   map[string]*upload{},
@@ -607,7 +607,7 @@ func safeName(name, fallback string) string {
 		}
 		out = truncateUTF8(out, 150-len(ext)) + ext
 	}
-	if out == "" || out == ".keepmyphotos" {
+	if out == "" || out == ".fotonido" {
 		out = fallback
 	}
 	base := strings.ToUpper(strings.TrimSuffix(out, filepath.Ext(out)))

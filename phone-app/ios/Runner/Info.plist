@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Keep My Photos</string>
+	<string>Fotonido</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>keepmyphotos</string>
+	<string>fotonido</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -67,13 +67,13 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Keep My Photos copies your photos and videos to your own computer.</string>
+	<string>Fotonido copies your photos and videos to your own computer.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Keep My Photos needs this to remove photos you chose to free up space.</string>
+	<string>Fotonido needs this to remove photos you chose to free up space.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>The camera scans the QR code on your computer to connect.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Keep My Photos sends your photos to your computer on your home Wi-Fi.</string>
+	<string>Fotonido sends your photos to your computer on your home Wi-Fi.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
@@ -81,7 +81,7 @@
 	</array>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>org.keepmyphotos.backup</string>
+		<string>io.github.mahabub407.fotonido.backup</string>
 	</array>
 	<key>PHPhotoLibraryPreventAutomaticLimitedAccessAlert</key>
 	<true/>

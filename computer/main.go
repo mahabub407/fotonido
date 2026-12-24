@@ -1,4 +1,4 @@
-// Keep My Photos, computer side: receives photos from phones on the home network.
+// Fotonido, computer side: receives photos from phones on the home network.
 package main
 
 import (
@@ -13,7 +13,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/mahabub407/keepmyphotos/computer/internal/app"
+	"github.com/mahabub407/fotonido/computer/internal/app"
 )
 
 var version = "dev"
@@ -33,7 +33,7 @@ func main() {
 		app.ExtraAddresses = []string{*address}
 	}
 	if *showVersion {
-		fmt.Println("Keep My Photos", version)
+		fmt.Println("Fotonido", version)
 		return
 	}
 
@@ -46,14 +46,14 @@ func main() {
 			}
 			return
 		}
-		fatal("Keep My Photos can't start because port %d is in use by another program.\n\n%v", *adminPort, err)
+		fatal("Fotonido can't start because port %d is in use by another program.\n\n%v", *adminPort, err)
 	}
 
 	setupLog(*configDir)
-	log.Printf("Keep My Photos %s starting", version)
+	log.Printf("Fotonido %s starting", version)
 	cfg, err := app.LoadConfig(*configDir)
 	if err != nil {
-		fatal("Keep My Photos can't read its settings in %s.\n\n%v", *configDir, err)
+		fatal("Fotonido can't read its settings in %s.\n\n%v", *configDir, err)
 	}
 	if *backupDir != "" {
 		abs, _ := filepath.Abs(*backupDir)
@@ -61,16 +61,16 @@ func main() {
 	}
 	cert, fp, err := app.LoadOrCreateCert(*configDir)
 	if err != nil {
-		fatal("Keep My Photos can't make its security certificate.\n\n%v", err)
+		fatal("Fotonido can't make its security certificate.\n\n%v", err)
 	}
 	srv, err := app.NewServer(cfg, fp)
 	if err != nil {
-		fatal("Keep My Photos can't use the backup folder %s.\n\n%v", cfg.Get().BackupDir, err)
+		fatal("Fotonido can't use the backup folder %s.\n\n%v", cfg.Get().BackupDir, err)
 	}
 	srv.HTTPPort, srv.HTTPSPort = *httpPort, *httpsPort
 	stopPhones, err := srv.ListenAll(cert)
 	if err != nil {
-		fatal("Keep My Photos can't listen for phones (ports %d and %d may be in use).\n\n%v", *httpPort, *httpsPort, err)
+		fatal("Fotonido can't listen for phones (ports %d and %d may be in use).\n\n%v", *httpPort, *httpsPort, err)
 	}
 
 	done := make(chan struct{})
@@ -125,7 +125,7 @@ func alreadyRunning(port int) bool {
 
 func setupLog(dir string) {
 	_ = os.MkdirAll(dir, 0o700)
-	p := filepath.Join(dir, "keepmyphotos.log")
+	p := filepath.Join(dir, "fotonido.log")
 	if st, err := os.Stat(p); err == nil && st.Size() > 5<<20 {
 		_ = os.Rename(p, p+".old")
 	}

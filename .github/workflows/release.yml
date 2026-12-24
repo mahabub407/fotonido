@@ -33,13 +33,13 @@ jobs:
         run: |
           flutter pub get
           flutter build apk --release
-          cp build/app/outputs/flutter-apk/app-release.apk ../dist/KeepMyPhotos-Android.apk
-          cd ../dist && sha256sum KeepMyPhotos-Android.apk >> SHA256SUMS.txt
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/Fotonido-Android.apk
+          cd ../dist && sha256sum Fotonido-Android.apk >> SHA256SUMS.txt
       - name: Draft release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --draft --title "Keep My Photos $GITHUB_REF_NAME" \
+          gh release create "$GITHUB_REF_NAME" --draft --title "Fotonido $GITHUB_REF_NAME" \
             --notes-file docs/release-notes.md \
-            dist/KeepMyPhotos-Windows.exe dist/KeepMyPhotos-Windows-ARM.exe dist/KeepMyPhotos-Mac.zip \
-            dist/keepmyphotos-linux-x64 dist/keepmyphotos-linux-arm64 dist/KeepMyPhotos-Android.apk dist/SHA256SUMS.txt
+            dist/Fotonido-Windows.exe dist/Fotonido-Windows-ARM.exe dist/Fotonido-Mac.zip \
+            dist/fotonido-linux-x64 dist/fotonido-linux-arm64 dist/Fotonido-Android.apk dist/SHA256SUMS.txt

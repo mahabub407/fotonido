@@ -40,7 +40,7 @@ jobs:
         with:
           node-version: 22
       - name: Build the computer app
-        run: cd computer && go build -o ../dist/keepmyphotos-test .
+        run: cd computer && go build -o ../dist/fotonido-test .
       - name: Make test photos and videos
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-noto-core
@@ -67,7 +67,7 @@ jobs:
         with:
           go-version-file: computer/go.mod
       - name: Build the computer app for the app's tests
-        run: cd computer && go build -o ../dist/keepmyphotos-test .
+        run: cd computer && go build -o ../dist/fotonido-test .
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -95,7 +95,7 @@ jobs:
         run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
-          name: keepmyphotos-android
+          name: fotonido-android
           path: phone-app/build/app/outputs/flutter-apk/app-release.apk
 
   iphone-app:

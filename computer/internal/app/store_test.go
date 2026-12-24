@@ -219,7 +219,7 @@ func TestIndexSurvivesHalfWrittenLine(t *testing.T) {
 	data := randBytes(t, 100)
 	putAll(t, s, "d", FileMeta{LocalID: "1", Name: "p.jpg", Size: 100}, data)
 	s.Close()
-	f, _ := os.OpenFile(filepath.Join(dir, ".keepmyphotos", "index.jsonl"), os.O_APPEND|os.O_WRONLY, 0)
+	f, _ := os.OpenFile(filepath.Join(dir, ".fotonido", "index.jsonl"), os.O_APPEND|os.O_WRONLY, 0)
 	f.WriteString(`{"sha256":"abc","pa`) // power cut in the middle of a write
 	f.Close()
 	s2, err := OpenStore(dir)
@@ -277,7 +277,7 @@ func TestUnsafeNamesAreCleaned(t *testing.T) {
 		"a:b*c?.jpg":       "a_b_c_.jpg",
 		"":                 "photo",
 		"..":               "photo",
-		".keepmyphotos":    "keepmyphotos",
+		".fotonido":    "fotonido",
 		"ছবি.jpg":          "ছবি.jpg",
 	}
 	i := 0

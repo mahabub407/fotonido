@@ -1,0 +1,132 @@
+<div class="wrap page">
+<aside class="toc" aria-label="On this page">
+  <a href="#before">Before you start</a>
+  <a href="#windows">Computer: Windows</a>
+  <a href="#mac">Computer: Mac</a>
+  <a href="#linux">Computer: Linux</a>
+  <a href="#android">Phone: Android app</a>
+  <a href="#browser">Phone: iPhone or any browser</a>
+  <a href="#free-up">Freeing up space</a>
+  <a href="#settings">Settings and language</a>
+  <a href="#problems">If something doesn't work</a>
+  <a href="#remove">Removing Fotonido</a>
+</aside>
+<article class="doc">
+<h1>Setup guide</h1>
+<p class="meta-line">About ten minutes. You need a computer and a phone on the same Wi-Fi.</p>
+
+<h2 id="before">Before you start</h2>
+<ul>
+  <li>Fotonido has two parts: the program on your computer, which keeps the photos, and the Android
+    app or browser page on your phone, which sends them.</li>
+  <li>The computer needs enough free space for your photos and videos, and needs to be on and awake
+    for backups to happen.</li>
+  <li>Your phone and computer must be on the same home network. Guest networks often block devices
+    from reaching each other.</li>
+</ul>
+<div class="callout"><p>Fotonido makes a copy, but no backup is perfect. Keep another copy of photos
+  that matter to you, for example on an external disk, especially before you free up space.</p></div>
+
+<h2 id="windows">Computer: Windows</h2>
+<ol>
+  <li>Download <a href="index.html#windows">Fotonido for Windows</a> (<code>Fotonido-Windows.exe</code>).</li>
+  <li>Open the file. Because the download isn't code-signed yet, Windows may say
+    <strong>"Windows protected your PC"</strong>. Click <strong>More info</strong>, check that the
+    file is the one you downloaded from this site, then click <strong>Run anyway</strong>.</li>
+  <li>When Windows asks about the firewall, tick <strong>Private networks</strong> and click
+    <strong>Allow</strong>. Without this, your phone can't reach the computer.</li>
+  <li>Your browser opens the Fotonido page with a QR code. Photos are saved in
+    <strong>Pictures › Phone Backup</strong> unless you choose another folder.</li>
+  <li>Tick <strong>Start with this computer</strong> so backups keep working after a restart.</li>
+</ol>
+<img class="wide" src="img/computer-qr.webp" alt="The Fotonido computer page with its QR code" width="420" height="550" style="max-width:340px">
+
+<h2 id="mac">Computer: Mac</h2>
+<ol>
+  <li>Download <a href="index.html#mac"><code>Fotonido-Mac.zip</code></a> and double-click it.</li>
+  <li>Drag <strong>Fotonido</strong> to Applications and open it.</li>
+  <li>If the Mac says it can't check the app, open <strong>System Settings › Privacy &amp; Security</strong>,
+    scroll down and click <strong>Open Anyway</strong>.</li>
+  <li>If it asks to find devices on your local network, click <strong>Allow</strong>.</li>
+</ol>
+
+<h2 id="linux">Computer: Linux</h2>
+<ol>
+  <li>Download <code>fotonido-linux-x64</code> (or <code>fotonido-linux-arm64</code> for ARM boards).</li>
+  <li>Make it runnable with <code>chmod +x fotonido-linux-x64</code> and run it.</li>
+  <li>If you use a firewall, allow ports 8765 and 8766 on your home network.</li>
+</ol>
+
+<h2 id="android">Phone: Android app</h2>
+<p>The app backs up new photos by itself on Wi-Fi and can free up space on the phone.</p>
+<ol>
+  <li>On the phone, download <a href="index.html#android"><code>Fotonido-Android.apk</code></a>.</li>
+  <li>Open the downloaded file. Android may say your phone isn't allowed to install unknown apps from
+    this source. Tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong> for your
+    browser or Files app, go back and tap <strong>Install</strong>. You can turn that setting off again
+    afterwards.</li>
+  <li>Google Play Protect may warn that it doesn't recognise the app, because it isn't on Google Play
+    yet. If you downloaded it from this site, tap <strong>More details</strong> and then
+    <strong>Install anyway</strong>.</li>
+  <li>Open <strong>Fotonido</strong>, tap <strong>Scan QR code</strong>, allow the camera, and point it
+    at the code on your computer.</li>
+  <li>Check the phone's name and tap <strong>Connect</strong>.</li>
+  <li>Tap <strong>Allow access to photos</strong>. Choose <strong>Allow all</strong> to back up
+    everything, or pick some photos if you prefer.</li>
+</ol>
+<div class="shots">
+  <img src="img/app-welcome.webp" alt="The Fotonido welcome screen" width="480" height="987">
+  <img src="img/app-copying.webp" alt="Fotonido copying photos" width="480" height="987">
+  <img src="img/app-home.webp" alt="Fotonido showing all photos backed up" width="480" height="987">
+</div>
+<p>After that, the app backs up new photos on its own while the phone is on Wi-Fi (and, if you
+  choose, only while it charges). It waits for Wi-Fi or another network your phone treats as unmetered, so it does not back up over mobile data.</p>
+
+<h2 id="browser">Phone: iPhone or any browser</h2>
+<ol>
+  <li>Make sure the phone is on the same Wi-Fi as the computer.</li>
+  <li>Open the camera and point it at the QR code on the computer. Tap the link that appears.</li>
+  <li>Check the phone's name and tap <strong>Connect</strong>.</li>
+  <li>Tap <strong>Back up photos</strong> and choose your photos and videos. On iPhone, tap
+    <strong>Photo Library</strong>, then <strong>Select</strong>. Keep the page open until it finishes.</li>
+</ol>
+<p>Next time, open the same page again. Photos already on the computer are skipped. Photos kept only
+  in iCloud need to be downloaded to the iPhone first.</p>
+<div class="shots">
+  <img src="img/page-connect.webp" alt="The phone page asking to connect" width="480" height="987">
+  <img src="img/page-done.webp" alt="The phone page after a backup" width="480" height="987">
+</div>
+
+<h2 id="free-up">Freeing up space</h2>
+<p>In the Android app, tap <strong>Free up space</strong>. The computer first re-reads every photo
+  from its disk, and the app only offers to remove photos that are older than the number of days you
+  chose and are confirmed on the computer. Your phone asks you to confirm. On Android 11 and newer the
+  photos go to the phone's trash for 30 days.</p>
+
+<h2 id="settings">Settings and language</h2>
+<p>Tap the gear at the top of the app or the phone page. You can choose whether backups only run
+  while charging, how long recent photos stay on the phone, and the language. Fotonido follows your
+  device's language unless you pick another one. The computer page has the same Language setting.</p>
+
+<h2 id="problems">If something doesn't work</h2>
+<table>
+  <thead><tr><th>What you see</th><th>What to try</th></tr></thead>
+  <tbody>
+    <tr><td>The phone can't reach the computer</td><td>Check both are on the same Wi-Fi (not a guest network), Fotonido is running, and the firewall allows it on private networks.</td></tr>
+    <tr><td>Backups stopped overnight</td><td>The computer may be asleep. Change its sleep settings, or leave it on while you want backups.</td></tr>
+    <tr><td>The QR code opens nothing</td><td>On the computer page, try the other network address it offers under the code.</td></tr>
+    <tr><td>"Your computer is almost full"</td><td>Free space on the computer, or choose a backup folder on a bigger disk.</td></tr>
+    <tr><td>The phone says to scan again</td><td>The phone was removed on the computer, or a new QR code was made. Scan the current code.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="remove">Removing Fotonido</h2>
+<ul>
+  <li><strong>Phone:</strong> uninstall the app. On a browser, clear the page's site data.</li>
+  <li><strong>Computer:</strong> turn off <strong>Start with this computer</strong>, quit Fotonido,
+    then delete the program. Its settings folder is <code>%AppData%\Fotonido</code> on Windows,
+    <code>~/Library/Application Support/Fotonido</code> on Mac and <code>~/.config/Fotonido</code> on Linux.</li>
+  <li>Your backed-up photos stay in the backup folder until you delete them yourself.</li>
+</ul>
+</article>
+</div>

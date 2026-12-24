@@ -1,4 +1,4 @@
-# keepmyphotos
+# fotonido
 
 Free photo backup to your own computer
 

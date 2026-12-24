@@ -1,4 +1,4 @@
-// Keep My Photos: the no-install phone page. Plain JavaScript, no libraries, so it stays
+// Fotonido: the no-install phone page. Plain JavaScript, no libraries, so it stays
 // light on old phones. Files are read in small pieces and never held in memory whole.
 (function () {
   "use strict";

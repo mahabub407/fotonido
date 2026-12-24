@@ -10,8 +10,8 @@ import 'package:workmanager/workmanager.dart';
 import 'backup_service.dart';
 import 'photos.dart';
 
-const _taskName = 'keepmyphotos-backup';
-const iosTaskId = 'org.keepmyphotos.backup';
+const _taskName = 'fotonido-backup';
+const iosTaskId = 'io.github.mahabub407.fotonido.backup';
 
 @pragma('vm:entry-point')
 void callbackDispatcher() {

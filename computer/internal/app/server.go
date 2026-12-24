@@ -123,14 +123,14 @@ func (s *Server) PhoneHandler(secure bool) http.Handler {
 	mux.Handle("/i18n/", i18nHandler())
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if !isLocalRequest(r.RemoteAddr) {
-			http.Error(w, "Keep My Photos only talks to devices on your home network.", http.StatusForbidden)
+			http.Error(w, "Fotonido only talks to devices on your home network.", http.StatusForbidden)
 			return
 		}
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "no-referrer")
 		w.Header().Set("Cache-Control", "no-store")
 		if !secure && strings.HasPrefix(r.URL.Path, "/api/") && !s.Cfg.Get().AllowBrowser {
-			writeErr(w, http.StatusForbidden, "browser_off", "Backups from the phone's browser are turned off on this computer. Use the Keep My Photos app.")
+			writeErr(w, http.StatusForbidden, "browser_off", "Backups from the phone's browser are turned off on this computer. Use the Fotonido app.")
 			return
 		}
 		mux.ServeHTTP(w, r)
@@ -167,7 +167,7 @@ func (s *Server) hello(w http.ResponseWriter, r *http.Request) {
 	set := s.Cfg.Get()
 	files, _ := s.Store().Stats()
 	writeJSON(w, 200, map[string]any{
-		"app": "keepmyphotos", "version": Version, "computer": set.ComputerName,
+		"app": "fotonido", "version": Version, "computer": set.ComputerName,
 		"fingerprint": s.Fingerprint, "files": files, "browserAllowed": set.AllowBrowser,
 	})
 }

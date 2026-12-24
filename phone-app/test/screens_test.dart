@@ -5,12 +5,12 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:keepmyphotos/src/api.dart';
-import 'package:keepmyphotos/src/app_state.dart';
-import 'package:keepmyphotos/src/backup_service.dart';
-import 'package:keepmyphotos/src/engine.dart';
-import 'package:keepmyphotos/src/text.dart';
-import 'package:keepmyphotos/src/ui.dart';
+import 'package:fotonido/src/api.dart';
+import 'package:fotonido/src/app_state.dart';
+import 'package:fotonido/src/backup_service.dart';
+import 'package:fotonido/src/engine.dart';
+import 'package:fotonido/src/text.dart';
+import 'package:fotonido/src/ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 class FakeApp extends AppState {

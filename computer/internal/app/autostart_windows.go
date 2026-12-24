@@ -17,7 +17,7 @@ func AutostartEnabled() bool {
 		return false
 	}
 	defer k.Close()
-	_, _, err = k.GetStringValue("KeepMyPhotos")
+	_, _, err = k.GetStringValue("Fotonido")
 	return err == nil
 }
 
@@ -29,7 +29,7 @@ func SetAutostart(on bool) error {
 	}
 	defer k.Close()
 	if !on {
-		err := k.DeleteValue("KeepMyPhotos")
+		err := k.DeleteValue("Fotonido")
 		if err == registry.ErrNotExist {
 			return nil
 		}
@@ -39,5 +39,5 @@ func SetAutostart(on bool) error {
 	if err != nil {
 		return err
 	}
-	return k.SetStringValue("KeepMyPhotos", `"`+exe+`" --background`)
+	return k.SetStringValue("Fotonido", `"`+exe+`" --background`)
 }

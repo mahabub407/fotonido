@@ -1,15 +1,15 @@
 // Runs the phone app's backup code against the real computer app.
-// Needs the computer app built first:  cd computer && go build -o ../dist/keepmyphotos-test .
+// Needs the computer app built first:  cd computer && go build -o ../dist/fotonido-test .
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:keepmyphotos/src/api.dart';
-import 'package:keepmyphotos/src/backup_service.dart';
-import 'package:keepmyphotos/src/discovery.dart';
-import 'package:keepmyphotos/src/engine.dart';
+import 'package:fotonido/src/api.dart';
+import 'package:fotonido/src/backup_service.dart';
+import 'package:fotonido/src/discovery.dart';
+import 'package:fotonido/src/engine.dart';
 
 /// A pretend photo library: a folder of files.
 class FolderSource implements PhotoSource {
@@ -116,13 +116,13 @@ class Computer {
   /// SHA-256 of every file saved on the computer.
   Set<String> savedHashes() => {
         for (final f in backup.listSync(recursive: true).whereType<File>())
-          if (!f.path.contains('.keepmyphotos')) sha256.convert(f.readAsBytesSync()).toString()
+          if (!f.path.contains('.fotonido')) sha256.convert(f.readAsBytesSync()).toString()
       };
 
   List<File> savedFiles() => backup
       .listSync(recursive: true)
       .whereType<File>()
-      .where((f) => !f.path.contains('.keepmyphotos'))
+      .where((f) => !f.path.contains('.fotonido'))
       .toList();
 }
 
@@ -131,7 +131,7 @@ List<int> randomBytes(int n) => List<int>.generate(n, (_) => rnd.nextInt(256));
 String hashOf(File f) => sha256.convert(f.readAsBytesSync()).toString();
 
 void main() {
-  Computer.bin = Platform.environment['KMP_BIN'] ?? '${Directory.current.parent.path}/dist/keepmyphotos-test';
+  Computer.bin = Platform.environment['KMP_BIN'] ?? '${Directory.current.parent.path}/dist/fotonido-test';
   if (!File(Computer.bin).existsSync()) {
     test('computer app binary present', () => fail('Build it first: ${Computer.bin}'));
     return;
@@ -231,7 +231,7 @@ void main() {
     expect(r.reason, StopReason.offline);
 
     await pc.restart();
-    final partial = Directory('${pc.backup.path}/.keepmyphotos/partial').listSync().whereType<File>()
+    final partial = Directory('${pc.backup.path}/.fotonido/partial').listSync().whereType<File>()
         .where((f) => f.path.endsWith('.part')).toList();
     expect(partial.single.lengthSync(), greaterThan(3 * 1024 * 1024), reason: 'resumes, not restarts');
 

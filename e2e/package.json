@@ -1,5 +1,5 @@
 {
-  "name": "keepmyphotos-e2e",
+  "name": "fotonido-e2e",
   "private": true,
   "type": "module",
   "description": "Runs the real computer app and drives the phone page in a phone-sized, slowed-down browser.",

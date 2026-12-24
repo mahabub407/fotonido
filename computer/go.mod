@@ -1,4 +1,4 @@
-module github.com/mahabub407/keepmyphotos/computer
+module github.com/mahabub407/fotonido/computer
 
 go 1.26.0
 

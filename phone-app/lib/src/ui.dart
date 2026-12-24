@@ -202,7 +202,7 @@ PreferredSizeWidget _bar(BuildContext context, AppState app, {bool settings = tr
           child: Container(width: 30, height: 30, color: brand, child: const Icon(Icons.photo_camera_rounded, color: Colors.white, size: 18)),
         ),
         const SizedBox(width: 10),
-        const Flexible(child: Text('Keep My Photos', overflow: TextOverflow.ellipsis)),
+        const Flexible(child: Text('Fotonido', overflow: TextOverflow.ellipsis)),
       ]),
       actions: [
         if (settings)
@@ -778,11 +778,87 @@ class SettingsScreen extends StatelessWidget {
             section(t('secAbout')),
             Panel(
               padding: EdgeInsets.zero,
-              child: ListTile(title: Text(t('version'), style: tt.bodyLarge), trailing: Text('0.2.0', style: tt.bodyMedium)),
+              child: Column(children: [
+                ListTile(
+                  leading: const Icon(Icons.privacy_tip_outlined, color: muted),
+                  title: Text(t('privacyPolicy'), style: tt.bodyLarge),
+                  trailing: const Icon(Icons.chevron_right_rounded, color: muted),
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => LegalScreen(title: t('privacyPolicy'), asset: 'assets/legal/PRIVACY.md', note: app.t.lang == 'en' ? null : t('englishApplies')))),
+                ),
+                const Divider(),
+                ListTile(
+                  leading: const Icon(Icons.gavel_rounded, color: muted),
+                  title: Text(t('termsOfUse'), style: tt.bodyLarge),
+                  trailing: const Icon(Icons.chevron_right_rounded, color: muted),
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => LegalScreen(title: t('termsOfUse'), asset: 'assets/legal/TERMS.md', note: app.t.lang == 'en' ? null : t('englishApplies')))),
+                ),
+                const Divider(),
+                ListTile(
+                  leading: const Icon(Icons.description_outlined, color: muted),
+                  title: Text(t('licenses'), style: tt.bodyLarge),
+                  trailing: const Icon(Icons.chevron_right_rounded, color: muted),
+                  onTap: () => showLicensePage(context: context, applicationName: 'Fotonido', applicationVersion: appVersion),
+                ),
+                const Divider(),
+                ListTile(title: Text(t('version'), style: tt.bodyLarge), trailing: Text(appVersion, style: tt.bodyMedium)),
+              ]),
             ),
           ]),
         );
       },
+    );
+  }
+}
+
+/// The app's version. Keep it the same as `version:` in pubspec.yaml.
+const appVersion = '1.0.0';
+
+/// Shows the privacy policy or the terms, bundled with the app so they work offline.
+class LegalScreen extends StatelessWidget {
+  const LegalScreen({super.key, required this.title, required this.asset, this.note});
+  final String title;
+  final String asset;
+  final String? note;
+
+  @override
+  Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+    return Scaffold(
+      appBar: AppBar(title: Text(title)),
+      body: FutureBuilder<String>(
+        future: DefaultAssetBundle.of(context).loadString(asset),
+        builder: (context, snap) {
+          if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+          final blocks = <Widget>[
+            if (note != null) Padding(padding: const EdgeInsets.only(bottom: 12), child: Text(note!, style: tt.bodyMedium)),
+          ];
+          for (final para in snap.data!.split(RegExp(r'\n\s*\n'))) {
+            final p = para.trim().replaceAll('\n', ' ').replaceAll('**', '');
+            if (p.isEmpty) continue;
+            if (p.startsWith('# ')) continue; // the screen title already says it
+            if (p.startsWith('## ') || p.startsWith('### ')) {
+              blocks.add(Padding(
+                padding: const EdgeInsets.only(top: 16, bottom: 6),
+                child: Text(p.replaceFirst(RegExp(r'^#+ '), ''), style: tt.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+              ));
+            } else if (p.startsWith('- ')) {
+              for (final item in p.split(RegExp(r' (?=- )'))) {
+                blocks.add(Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Text('•  ${item.substring(2)}', style: tt.bodyMedium),
+                ));
+              }
+            } else {
+              blocks.add(Padding(padding: const EdgeInsets.only(bottom: 10), child: Text(p, style: tt.bodyMedium)));
+            }
+          }
+          return SafeArea(
+            child: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 32), children: blocks),
+          );
+        },
+      ),
     );
   }
 }

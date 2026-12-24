@@ -1,4 +1,4 @@
-// Keep My Photos: free photo backup from your phone to your own computer.
+// Fotonido: free photo backup from your phone to your own computer.
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
@@ -14,11 +14,11 @@ Future<void> main() async {
   final app = AppState();
   app.load(ui.PlatformDispatcher.instance.locale);
   ui.PlatformDispatcher.instance.onLocaleChanged = () => app.deviceLocaleChanged(ui.PlatformDispatcher.instance.locale);
-  runApp(KeepMyPhotosApp(app: app));
+  runApp(FotonidoApp(app: app));
 }
 
-class KeepMyPhotosApp extends StatelessWidget {
-  const KeepMyPhotosApp({super.key, required this.app});
+class FotonidoApp extends StatelessWidget {
+  const FotonidoApp({super.key, required this.app});
   final AppState app;
 
   @override
@@ -28,7 +28,7 @@ class KeepMyPhotosApp extends StatelessWidget {
       builder: (context, _) {
         final lang = T.languages.firstWhere((l) => l.code == app.t.lang, orElse: () => T.languages.first);
         return MaterialApp(
-          title: 'Keep My Photos',
+          title: 'Fotonido',
           debugShowCheckedModeBanner: false,
           theme: appTheme(),
           locale: lang.locale,

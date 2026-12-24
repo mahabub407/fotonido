@@ -8,7 +8,7 @@ import jsQR from 'jsqr';
 import { PNG } from 'pngjs';
 
 const here = path.dirname(new URL(import.meta.url).pathname);
-const BIN = process.env.KMP_BIN || path.join(here, '..', 'dist', 'keepmyphotos-test');
+const BIN = process.env.KMP_BIN || path.join(here, '..', 'dist', 'fotonido-test');
 const ROOT = process.env.E2E_DIR || '/tmp/kmp-e2e';
 const OUT = process.env.SHOTS || path.join(here, 'shots');
 const CFG = `${ROOT}/cfg`, BACKUP = `${ROOT}/backup`;
@@ -29,7 +29,7 @@ function backedUpHashes() {
   const out = new Map();
   const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
     const p = path.join(d, e.name);
-    if (e.name === '.keepmyphotos') continue;
+    if (e.name === '.fotonido') continue;
     if (e.isDirectory()) walk(p); else out.set(sha(p), p);
   } };
   if (fs.existsSync(BACKUP)) walk(BACKUP);
@@ -125,7 +125,7 @@ await startServer();
 await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 20, downloadThroughput: 5e6, uploadThroughput: 20e6 / 8 });
 await phone.waitForSelector('#screen-done:not([hidden])', { timeout: 240000 });
 ok('Video finishes after the computer restarts mid-way, and is not damaged', backedUpHashes().has(sha(vid2)));
-const partial = fs.readdirSync(`${BACKUP}/.keepmyphotos/partial`);
+const partial = fs.readdirSync(`${BACKUP}/.fotonido/partial`);
 ok('No half-sent files left behind', partial.length === 0, partial.join(','));
 
 // Bangla

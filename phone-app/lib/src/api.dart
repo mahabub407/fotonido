@@ -1,4 +1,4 @@
-// Talking to the Keep My Photos computer app over the home network.
+// Talking to the Fotonido computer app over the home network.
 //
 // The app always uses the encrypted port. The computer's certificate is not signed by
 // anyone, so instead of trusting certificate authorities we "pin" it: the QR code holds the
@@ -156,7 +156,7 @@ class ComputerLink {
       final cert = resp.certificate;
       if (cert == null || !_pinned(cert)) {
         await resp.drain<void>();
-        throw ApiException(0, 'wrong_computer', 'That is not your Keep My Photos computer.');
+        throw ApiException(0, 'wrong_computer', 'That is not your Fotonido computer.');
       }
       final text = await resp.transform(utf8.decoder).join().timeout(timeout ?? this.timeout);
       Map<String, dynamic> body = {};

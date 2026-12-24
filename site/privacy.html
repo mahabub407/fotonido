@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · Fotonido</title>
+<meta name="claude:search" content="The website for Fotonido, a free app that copies photos and videos from a phone to your own computer over home Wi-Fi. It has download buttons for Android, Windows, Mac and Linux, a setup guide, questions and answers, and the privacy policy, terms of use and cookie notice. A clean teal product site with app screenshots.">
+<meta name="description" content="What Fotonido and this website do with your information.">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="img/icon.png" alt="">Fotonido</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#download">Download</a><a href="guide.html">Guide</a><a href="index.html#faq">Questions</a><a href="privacy.html" aria-current=page>Privacy</a></nav>
+</div></header>
+<main>
+<div class="wrap page"><aside class="toc" aria-label="On this page"><a href="#the-short-version">The short version</a><a href="#what-the-app-handles-and-where-it-goes">What the app handles, and where it goes</a><a href="#this-website">This website</a><a href="#what-is-saved-and-where">What is saved, and where</a><a href="#what-we-collect">What we collect</a><a href="#freeing-up-space">Freeing up space</a><a href="#children">Children</a><a href="#your-choices-and-rights">Your choices and rights</a><a href="#security">Security</a><a href="#changes-to-this-policy">Changes to this policy</a><a href="#contact">Contact</a></aside><article class="doc"><h1>Privacy Policy</h1>
+<p class="meta-line">Effective date: December 24, 2026</p>
+<p>This policy explains what Fotonido does with your information. It covers the Fotonido phone app for Android and iPhone, the browser page that a phone opens from the QR code, the Fotonido program for Windows, Mac and Linux (together "the app"), and the Fotonido website.</p>
+<p>Fotonido is made by [DEVELOPER NAME] ("we", "us"). You can reach us at [CONTACT EMAIL].</p>
+<h2 id="the-short-version">The short version</h2>
+<ul><li>Your photos and videos go from your phone to <strong>your own computer</strong> over your home network. They are never sent to us, and we have no server that could receive them.</li><li>The app has no accounts, no ads, no analytics of its own and no tracking.</li><li>On Android, the part of the app that reads the QR code is Google ML Kit. It sends Google technical information about how that scanner runs (see "Google ML Kit" below). It does not send your photos.</li><li>Everything the app saves stays on your phone and your computer, and you can delete it.</li></ul>
+<h2 id="what-the-app-handles-and-where-it-goes">What the app handles, and where it goes</h2>
+<h3 id="your-photos-and-videos">Your photos and videos</h3>
+<p>With your permission, the phone app reads the photos and videos on your phone so it can copy them to the computer you connected. This includes the information stored inside each file, such as the date, the camera model and, if your camera saved it, the place where the photo was taken. On Android the app asks for permission to read that place information (ACCESS_MEDIA_LOCATION) so that the copies on your computer keep it, as the originals do.</p>
+<p>The files are sent only to the computer you connected by scanning its QR code, over your local network. The phone app uses an encrypted connection (HTTPS) that only works with that one computer. The browser page uses an unencrypted connection (HTTP) on your local network, because browsers cannot trust a home computer's certificate. Someone already on your network could, with effort, see files sent from the browser page. The computer program can turn the browser page off.</p>
+<h3 id="information-about-each-file">Information about each file</h3>
+<p>To avoid copying the same file twice and to check that each copy is complete, the phone sends your computer, for each photo or video: its file name, size, the dates it was taken and last changed, the phone's internal ID for it, and a SHA-256 fingerprint (a checksum calculated from the file). Your computer keeps these in a list next to your backups.</p>
+<h3 id="your-phone-s-name">Your phone's name</h3>
+<p>When you connect a phone, you choose a name for it (for example "Rina's phone"). The phone sends that name, and whether it is an Android phone, an iPhone or a browser, to your computer. The computer shows it in its list of phones and uses it as the name of the folder for that phone's photos.</p>
+<h3 id="the-camera">The camera</h3>
+<p>The phone app uses the camera only to read the QR code on your computer's screen. Camera images are processed on the phone. They are not saved and not sent anywhere.</p>
+<h3 id="finding-your-computer-on-the-network">Finding your computer on the network</h3>
+<p>If your computer's address on your home network changes, the phone app looks for it by contacting other addresses on the same local network and checking for your computer's certificate. It does not send your files or your phone's name to any device other than your computer.</p>
+<h3 id="google-ml-kit-android-qr-scanner">Google ML Kit (Android QR scanner)</h3>
+<p>The Android phone app uses Google ML Kit, through the open-source mobile_scanner library, to read QR codes. According to Google, ML Kit sends Google information for diagnostics and usage analytics: device information (such as manufacturer, model, operating system version), the app's package name and version, an identifier for the installation or device, performance and error information, and settings such as image size. Google says it encrypts this information in transit and does not transfer it to third parties. ML Kit does not send your photos or the QR code to us. Google's description is at <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener">https://developers.google.com/ml-kit/android-data-disclosure</a> and its privacy policy is at <a href="https://policies.google.com/privacy" rel="noopener">https://policies.google.com/privacy</a>.</p>
+<h2 id="this-website">This website</h2>
+<p>The Fotonido website is a set of plain pages. It uses no cookies, no analytics, no advertising, no tracking and no fonts or scripts from other sites, and it does not ask for any information.</p>
+<p>The website and the download files are hosted by GitHub (GitHub Pages and GitHub Releases). Like any web host, GitHub receives your IP address and browser details when you open a page or download a file, and may keep them in its server logs for security and operations. GitHub handles that information under the GitHub General Privacy Statement: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement</a>. We do not get those logs. See also the Cookie notice on the website.</p>
+<h2 id="what-is-saved-and-where">What is saved, and where</h2>
+<p><strong>On your phone (app):</strong> the name and network address of your computer, its certificate fingerprint, a private access key for it, your settings (backup only while charging, how many days to keep recent photos, language), and a list of the IDs and fingerprints of the photos already backed up. Uninstalling the app deletes these.</p>
+<p><strong>On your phone (browser page):</strong> your browser stores the computer's details, the access key and your language choice in its local storage for that page. Clearing the site's data deletes them.</p>
+<p><strong>On your computer:</strong> the copied photos and videos in the backup folder you choose; the list of file information described above; a settings file with the backup folder, the QR code secret, your settings and the list of connected phones (ID, name, type, a scrambled form of its access key, when it was added and last seen); the computer's own certificate and key for encrypted connections; and a log file with events such as a phone being added and errors, which may include file names. You can delete any of these at any time. Removing a phone in the program stops it from backing up.</p>
+<p>We cannot see, access or delete anything on your phone or computer, because none of it is sent to us.</p>
+<h2 id="what-we-collect">What we collect</h2>
+<p>We do not collect, store, sell or share any personal information. We do not receive your photos, your file information, your phone's name or your settings. Google's handling of the ML Kit information described above is covered by Google's privacy policy.</p>
+<p>If you email us, we receive your email address and whatever you write, and use them only to answer you. We delete them when they are no longer needed for that.</p>
+<h2 id="freeing-up-space">Freeing up space</h2>
+<p>"Free up space" deletes photos and videos from your phone only after you confirm on the phone, and only those that your computer has just re-checked. On Android 11 and later they go to the phone's trash for 30 days; on iPhone to Recently Deleted. The copies on your computer are not touched.</p>
+<h2 id="children">Children</h2>
+<p>The app is not directed at children under 13, and we do not knowingly collect information from anyone, including children.</p>
+<h2 id="your-choices-and-rights">Your choices and rights</h2>
+<p>You decide which photos the app may read (Android and iPhone both let you allow only selected photos), and you can withdraw permissions in your phone's settings at any time. Because we hold no personal information about you, there is nothing for us to give you a copy of, correct or delete. You can delete everything the app saved by uninstalling it and deleting the backup folder and the program's settings on your computer. Depending on where you live, you may have rights under data protection laws such as the GDPR; you can contact us with any question about them.</p>
+<h2 id="security">Security</h2>
+<p>The phone app uses encrypted connections pinned to your computer's certificate, and a phone needs the secret in your computer's QR code to connect. The computer program only answers devices on your local network. No method of storing or sending information is completely secure, and the copies on your computer are only as safe as that computer. Please keep your computer protected and keep other copies of photos that matter to you.</p>
+<h2 id="changes-to-this-policy">Changes to this policy</h2>
+<p>If this policy changes, we will update it in the app and change the effective date above.</p>
+<h2 id="contact">Contact</h2>
+<p>[DEVELOPER NAME], [CONTACT EMAIL]</p></article></div>
+</main>
+<footer><div class="wrap">
+<div><a class="brand" href="index.html" style="color:#fff"><img src="img/icon.png" alt="">Fotonido</a>
+<p style="margin-top:10px">Free photo backup from your phone to your own computer, over your home Wi-Fi.</p></div>
+<div><h4>Get started</h4><a href="index.html#download">Download</a><a href="guide.html">Setup guide</a><a href="index.html#faq">Questions</a></div>
+<div><h4>Legal</h4><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="cookies.html">Cookie notice</a><a href="licenses.html">Open-source licenses</a></div>
+<p class="fine">Contact: [CONTACT EMAIL] · Fotonido is free software, provided as is, without warranty.
+Keep another copy of photos that matter to you. · This site uses no cookies and no tracking. · © 2026 Fotonido</p>
+</div></footer>
+</body>
+</html>

@@ -1,4 +1,4 @@
-"""Draws the Keep My Photos icon at every size Android and iPhone need. Run from the repo root."""
+"""Draws the Fotonido icon at every size Android and iPhone need. Run from the repo root."""
 import glob
 import os
 from PIL import Image, ImageDraw

@@ -10,7 +10,7 @@ import (
 
 func plistPath() string {
 	home, _ := os.UserHomeDir()
-	return filepath.Join(home, "Library", "LaunchAgents", "org.keepmyphotos.computer.plist")
+	return filepath.Join(home, "Library", "LaunchAgents", "io.github.mahabub407.fotonido.computer.plist")
 }
 
 // AutostartEnabled reports whether the app starts when the user signs in.
@@ -35,7 +35,7 @@ func SetAutostart(on bool) error {
 	plist := `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>Label</key><string>org.keepmyphotos.computer</string>
+<key>Label</key><string>io.github.mahabub407.fotonido.computer</string>
 <key>ProgramArguments</key><array><string>` + html.EscapeString(exe) + `</string><string>--background</string></array>
 <key>RunAtLoad</key><true/>
 </dict></plist>

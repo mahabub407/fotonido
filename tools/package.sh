@@ -14,30 +14,30 @@ build() { # goos goarch output extra-ldflags
 }
 
 # Windows: no console window.
-build windows amd64 "$OUT/KeepMyPhotos-Windows.exe" "-H windowsgui"
-build windows arm64 "$OUT/KeepMyPhotos-Windows-ARM.exe" "-H windowsgui"
+build windows amd64 "$OUT/Fotonido-Windows.exe" "-H windowsgui"
+build windows arm64 "$OUT/Fotonido-Windows-ARM.exe" "-H windowsgui"
 
 # Linux.
-build linux amd64 "$OUT/keepmyphotos-linux-x64" ""
-build linux arm64 "$OUT/keepmyphotos-linux-arm64" ""
+build linux amd64 "$OUT/fotonido-linux-x64" ""
+build linux arm64 "$OUT/fotonido-linux-arm64" ""
 
 # macOS: one app that runs on Intel and Apple chips, without a Dock icon.
 TMP="$(mktemp -d)"
 build darwin amd64 "$TMP/amd64" ""
 build darwin arm64 "$TMP/arm64" ""
-APP="$TMP/Keep My Photos.app"
+APP="$TMP/Fotonido.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 if command -v lipo >/dev/null; then
-  lipo -create -output "$APP/Contents/MacOS/KeepMyPhotos" "$TMP/amd64" "$TMP/arm64"
+  lipo -create -output "$APP/Contents/MacOS/Fotonido" "$TMP/amd64" "$TMP/arm64"
 else
   # lipo is only on Macs: ship a small launcher that picks the right one.
-  cp "$TMP/amd64" "$APP/Contents/MacOS/KeepMyPhotos-intel"
-  cp "$TMP/arm64" "$APP/Contents/MacOS/KeepMyPhotos-arm"
-  cat > "$APP/Contents/MacOS/KeepMyPhotos" <<'SH'
+  cp "$TMP/amd64" "$APP/Contents/MacOS/Fotonido-intel"
+  cp "$TMP/arm64" "$APP/Contents/MacOS/Fotonido-arm"
+  cat > "$APP/Contents/MacOS/Fotonido" <<'SH'
 #!/bin/sh
 DIR="$(cd "$(dirname "$0")" && pwd)"
-if [ "$(uname -m)" = "arm64" ]; then exec "$DIR/KeepMyPhotos-arm" "$@"; fi
-exec "$DIR/KeepMyPhotos-intel" "$@"
+if [ "$(uname -m)" = "arm64" ]; then exec "$DIR/Fotonido-arm" "$@"; fi
+exec "$DIR/Fotonido-intel" "$@"
 SH
 fi
 chmod +x "$APP/Contents/MacOS/"*
@@ -45,19 +45,19 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleName</key><string>Keep My Photos</string>
-<key>CFBundleDisplayName</key><string>Keep My Photos</string>
-<key>CFBundleIdentifier</key><string>org.keepmyphotos.computer</string>
+<key>CFBundleName</key><string>Fotonido</string>
+<key>CFBundleDisplayName</key><string>Fotonido</string>
+<key>CFBundleIdentifier</key><string>io.github.mahabub407.fotonido.computer</string>
 <key>CFBundleVersion</key><string>${VERSION#v}</string>
 <key>CFBundleShortVersionString</key><string>${VERSION#v}</string>
-<key>CFBundleExecutable</key><string>KeepMyPhotos</string>
+<key>CFBundleExecutable</key><string>Fotonido</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>LSMinimumSystemVersion</key><string>11.0</string>
 <key>LSUIElement</key><true/>
 <key>NSLocalNetworkUsageDescription</key><string>Phones on your home Wi-Fi send their photos to this computer.</string>
 </dict></plist>
 PLIST
-(cd "$TMP" && rm -f "$OUT/KeepMyPhotos-Mac.zip" && zip -qry "$OUT/KeepMyPhotos-Mac.zip" "Keep My Photos.app")
+(cd "$TMP" && rm -f "$OUT/Fotonido-Mac.zip" && zip -qry "$OUT/Fotonido-Mac.zip" "Fotonido.app")
 rm -rf "$TMP"
-(cd "$OUT" && sha256sum KeepMyPhotos-* keepmyphotos-linux-* > SHA256SUMS.txt 2>/dev/null || shasum -a 256 KeepMyPhotos-* keepmyphotos-linux-* > SHA256SUMS.txt)
+(cd "$OUT" && sha256sum Fotonido-* fotonido-linux-* > SHA256SUMS.txt 2>/dev/null || shasum -a 256 Fotonido-* fotonido-linux-* > SHA256SUMS.txt)
 ls -la "$OUT"

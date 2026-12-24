@@ -1,4 +1,4 @@
-# Keep My Photos: plan for the first version
+# Fotonido: plan for the first version
 
 Free, open-source photo backup from your phone to a computer you already own, over home Wi-Fi.
 No account, no cloud, no monthly fee. iPhone and Android.
@@ -9,7 +9,7 @@ No account, no cloud, no monthly fee. iPhone and Android.
 2. On the phone: point the camera at the QR code.
    - Right away, with nothing to install, a page opens in the phone's browser with one big
      button, **Back up my photos**. Pick photos, and they copy to the computer.
-   - With the Keep My Photos app (Android now, iPhone later), the same QR code pairs the app once.
+   - With the Fotonido app (Android now, iPhone later), the same QR code pairs the app once.
      After that, new photos copy by themselves whenever the phone is on home Wi-Fi and charging.
 3. **Free up space** (app only): removes from the phone only the photos that the computer
    has just re-checked, byte for byte, as safely saved. The phone asks you to confirm first.
