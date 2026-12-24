@@ -51,8 +51,11 @@ as the original files (HEIC, JPG, MP4 and so on), so any photo viewer can open t
 4. **Testing and setup guide** (done, see TESTING.md and docs/): automated tests of both sides together (a real computer app
    receiving from the real phone code), a low-end phone profile check of the page, and setup
    steps in English and Bangla.
-5. **GitHub**: a private repo once Mahabub says yes, with no `.claude` files. GitHub's free
+5. **GitHub** (done): a private repo, with no `.claude` files. GitHub's free
    build machines then make the Android install file (APK) and the computer downloads.
+6. **New look and languages** (done): a cleaner design for the app, the phone page and the
+   computer page, and a Language setting with 33 languages that follows the device by default.
+   English is the only language checked by a person; the rest need a native speaker's check.
 
 ## What can't be done or tested from here
 

@@ -4,10 +4,10 @@
 
 | What | Where | Checks |
 |---|---|---|
-| Computer app, 24 tests | `computer/internal/app/*_test.go` | resume after a dropped connection and after a restart, damaged files refused, never more data than the file size, duplicates skipped (also across phones), edited photos backed up again, half-written index line after a power cut, re-check from disk before freeing space, full disk refused, unsafe file names cleaned (`../`, `CON`, `:*?`), 20 uploads at once, wrong certificate refused, pairing rules, browser page can be turned off, only home-network addresses answered, status page protected from other web sites |
-| Phone page, 13 checks | `e2e/e2e.mjs` | the real computer app with a phone-sized browser slowed to a cheap phone's speed: the QR code on the computer page is read, the page opens in under 3 s, 12 photos and a 25 MB video arrive byte for byte, choosing them again sends nothing, the computer is shut off in the middle of a 100 MB video and the copy finishes undamaged after it restarts, Bangla, a removed phone is told to scan again |
+| Computer app, 27 tests | `computer/internal/app/*_test.go` | resume after a dropped connection and after a restart, damaged files refused, never more data than the file size, duplicates skipped (also across phones), edited photos backed up again, half-written index line after a power cut, re-check from disk before freeing space, full disk refused, unsafe file names cleaned (`../`, `CON`, `:*?`), 20 uploads at once, wrong certificate refused, pairing rules, browser page can be turned off, only home-network addresses answered, status page protected from other web sites, every language has every sentence with the same blanks ({n}, {computer} …) as English |
+| Phone page, 14 checks | `e2e/e2e.mjs` | the real computer app with a phone-sized browser slowed to a cheap phone's speed: the QR code on the computer page is read, the page opens in under 3 s, 12 photos and a 25 MB video arrive byte for byte, choosing them again sends nothing, the computer is shut off in the middle of a 100 MB video and the copy finishes undamaged after it restarts, the language setting switches the page (all 33 languages listed) and Arabic flips it right to left, a removed phone is told to scan again |
 | Phone app, 9 tests | `phone-app/test/engine_test.dart` | the app's real backup code against the real computer app: every photo byte for byte and only once, nothing sent twice after reinstalling, edited photo sent again, carries on after the computer stops mid-video (resumes, doesn't restart), free up space removes only photos the computer re-checked (not recent ones, not ones missing on the computer, not ones edited on the phone), wrong certificate refused, removed phone told, computer found again after its address changes |
-| App screens, 13 checks | `phone-app/test/screens_test.dart` | every screen drawn at 360 × 740 in English and Bangla; pictures in `phone-app/test/screens/` |
+| App screens, 19 checks | `phone-app/test/screens_test.dart` | every screen drawn at 360 × 740 in English, Spanish and Arabic (right to left), plus settings and the language list, and a check that the app and the computer carry the same translations; pictures in `phone-app/test/screens/` |
 
 ## On real phones
 
@@ -23,6 +23,13 @@ These can't be tested without real devices. Please try them and note what happen
 - [ ] Free up space: the phone asks first, the photos go to the trash, and they are on the computer.
 - [ ] On an older or cheaper phone (2 to 3 GB of memory), the app stays smooth with thousands of photos.
 - [ ] Android 14 and newer: choose "Allow limited access" and check that only those photos are sent.
+
+**Languages**
+
+- [ ] A native speaker reads each language they know (Settings → Language) and fixes anything
+      that sounds wrong. Every language other than English was machine-translated.
+- [ ] Arabic, Persian and Urdu read right to left on a real phone.
+- [ ] A phone set to another language opens the app in that language.
 
 **Phone page (no app), on iPhone and Android**
 

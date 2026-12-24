@@ -1,7 +1,7 @@
 # Keep My Photos
 
 **Free photo backup from your phone to a computer you already own, over home Wi-Fi.
-No account, no cloud, no monthly fee. Android and iPhone. English and বাংলা.**
+No account, no cloud, no monthly fee. Android and iPhone. Works in 33 languages.**
 
 61% of parents surveyed have lost important photos or videos for good. Phones fill up, people
 delete photos to make space, and when a phone breaks or is stolen the photos are gone. Cloud
@@ -25,6 +25,14 @@ Keep My Photos is two small programs:
 ## Get started
 
 Step-by-step guides with pictures: **[English](docs/SETUP.md)** · **[বাংলা](docs/SETUP-bn.md)**
+
+**Languages:** the app, the phone page and the computer page follow the phone's or computer's
+language, and anyone can pick another under **Settings → Language**. 33 languages are included:
+English, Arabic, Bangla, Chinese (Simplified and Traditional), Dutch, Filipino, French, German,
+Greek, Hindi, Indonesian, Italian, Japanese, Korean, Malay, Marathi, Nepali, Persian, Polish,
+Portuguese, Romanian, Russian, Spanish, Swahili, Swedish, Tamil, Telugu, Thai, Turkish, Ukrainian,
+Urdu and Vietnamese. Every language other than English was machine-translated and still needs a
+check by a native speaker: corrections are welcome in `computer/internal/app/web/i18n/`.
 
 1. Download the computer app for your system from the
    [Releases](../../releases) page and open it. A page with a QR code opens in your browser.

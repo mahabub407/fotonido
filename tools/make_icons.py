@@ -3,7 +3,7 @@ import glob
 import os
 from PIL import Image, ImageDraw
 
-GREEN = (31, 111, 92)
+GREEN = (15, 118, 110)
 
 
 def icon(size, rounded):

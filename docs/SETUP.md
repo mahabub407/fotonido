@@ -29,20 +29,25 @@ Wi-Fi.
 1. Make sure the phone is on the same Wi-Fi as the computer.
 2. Open the camera and point it at the QR code. Tap the link that appears.
 3. Check the phone's name and tap **Connect**.
-4. Tap **Back up my photos**, choose your photos and videos (on iPhone, tap **Photo Library**,
+4. Tap **Back up photos**, choose your photos and videos (on iPhone, tap **Photo Library**,
    then **Select** or a whole album), and keep the page open until you see the green tick.
 
-Next time, open the same page and tap **Back up my photos** again: photos already on the computer
+Next time, open the same page and tap **Back up photos** again: photos already on the computer
 are skipped. Tip: add the page to your home screen from the browser's menu.
 
 <img src="screens/phone-page.png" width="240" alt="The phone page"> <img src="screens/phone-page-copying.png" width="240" alt="Copying">
+
+**Another language:** the page follows the phone's language. To pick another one, tap the gear at
+the top, then choose from **Language**. The app and the computer page have the same setting.
+
+<img src="screens/phone-page-language.png" width="240" alt="The language setting">
 
 ### Automatic: the app (Android now, iPhone later)
 
 1. On the Android phone, download `KeepMyPhotos-Android.apk` from the Releases page and open it.
    Android may ask you to allow installing apps from your browser: allow it for this install.
-2. Open **Keep My Photos**, tap **Scan the code on my computer**, and point the phone at the code.
-3. Tap **Connect**, then allow access to **all** photos and videos.
+2. Open **Keep My Photos**, tap **Scan QR code**, and point the phone at the code.
+3. Tap **Connect**, then tap **Allow access to photos** and choose **all** photos and videos.
 4. That's it. The app backs up now, and again by itself on home Wi-Fi while the phone charges.
 
 **Free up space:** in the app, tap **Free up space**. The computer re-checks every photo first.
