@@ -220,11 +220,12 @@ func (s *Server) check(w http.ResponseWriter, r *http.Request, d *Device) {
 		writeErr(w, 400, "bad_request", "bad request")
 		return
 	}
-	have := s.Store().Have(d.ID, req.Items)
-	if have == nil {
-		have = []string{}
+	hashes := s.Store().Have(d.ID, req.Items)
+	have := make([]string, 0, len(hashes))
+	for id := range hashes {
+		have = append(have, id)
 	}
-	writeJSON(w, 200, map[string]any{"have": have})
+	writeJSON(w, 200, map[string]any{"have": have, "hashes": hashes})
 }
 
 func (s *Server) begin(w http.ResponseWriter, r *http.Request, d *Device) {

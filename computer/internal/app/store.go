@@ -225,20 +225,22 @@ func (s *Store) loadPartials() {
 	}
 }
 
-// Have reports which of the phone's files are already safe on this computer.
-func (s *Store) Have(device string, items []FileMeta) []string {
+// Have reports which of the phone's files are already safe on this computer, with the
+// SHA-256 of each, keyed by the phone's own id for the file.
+func (s *Store) Have(device string, items []FileMeta) map[string]string {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	var have []string
+	have := map[string]string{}
 	for _, m := range items {
 		if m.SHA256 != "" {
-			if _, ok := s.byHash[strings.ToLower(m.SHA256)]; ok {
-				have = append(have, m.LocalID)
+			h := strings.ToLower(m.SHA256)
+			if _, ok := s.byHash[h]; ok {
+				have[m.LocalID] = h
 				continue
 			}
 		}
-		if _, ok := s.bySig[sigKey(device, m)]; ok {
-			have = append(have, m.LocalID)
+		if h, ok := s.bySig[sigKey(device, m)]; ok {
+			have[m.LocalID] = h
 		}
 	}
 	return have

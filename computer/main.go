@@ -22,7 +22,6 @@ func main() {
 	background := flag.Bool("background", false, "start without opening the status page")
 	configDir := flag.String("config", app.DefaultConfigDir(), "folder for settings")
 	backupDir := flag.String("backup-dir", "", "folder to save photos in (changes the saved setting)")
-	noMDNS := flag.Bool("no-mdns", false, "don't announce on the local network")
 	address := flag.String("address", "", "extra address to put in the QR code, if the automatic one is wrong")
 	showVersion := flag.Bool("version", false, "print the version")
 	adminPort := flag.Int("admin-port", app.AdminPort, "port for the status page (this computer only)")
@@ -74,15 +73,6 @@ func main() {
 		fatal("Keep My Photos can't listen for phones (ports %d and %d may be in use).\n\n%v", *httpPort, *httpsPort, err)
 	}
 
-	stopMDNS := func() {}
-	if !*noMDNS {
-		if stop, err := app.Announce(cfg.Get().ComputerName, srv.HTTPSPort, srv.HTTPPort, fp); err == nil {
-			stopMDNS = stop
-		} else {
-			log.Printf("mDNS announce failed (phones can still use the address): %v", err)
-		}
-	}
-
 	done := make(chan struct{})
 	quit := func() {
 		select {
@@ -118,7 +108,6 @@ loop:
 	}
 	log.Printf("stopping")
 	_ = cfg.SaveSeen()
-	stopMDNS()
 	stopPhones()
 	admin.Close()
 	srv.Store().Close()

@@ -20,7 +20,7 @@ const ok = (name, cond, extra = '') => { results.push({ name, pass: !!cond, extr
 
 let proc;
 function startServer() {
-  proc = spawn(BIN, ['--config', CFG, '--backup-dir', BACKUP, '--background', '--no-mdns',
+  proc = spawn(BIN, ['--config', CFG, '--backup-dir', BACKUP, '--background',
     '--address', '127.0.0.1', '--admin-port', '18764', '--port', '18765', '--secure-port', '18766'], { stdio: 'inherit' });
   return new Promise(r => setTimeout(r, 800));
 }
