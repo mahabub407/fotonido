@@ -1,6 +1,5 @@
 // Runs the phone app's backup code against the real computer app.
 // Needs the computer app built first:  cd computer && go build -o ../dist/keepmyphotos-test .
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';

@@ -184,9 +184,9 @@ class BackupEngine {
       tell();
       var sinceSave = 0;
       for (final a in missing) {
-        if (_cancel) return _stop(p, StopReason.cancelled);
+        if (_cancel) return await _stop(p, StopReason.cancelled);
         if (timeLimit != null && DateTime.now().difference(started) > timeLimit) {
-          return _stop(p, StopReason.cancelled, 'time limit');
+          return await _stop(p, StopReason.cancelled, 'time limit');
         }
         p.current = a.name;
         tell();
@@ -209,6 +209,7 @@ class BackupEngine {
       return RunResult(p.sent, p.safe, p.total, StopReason.none);
     } on ApiException catch (e) {
       await saved.save();
+      if (_cancel) return RunResult(p.sent, p.safe, p.total, StopReason.cancelled);
       final reason = e.notPaired
           ? StopReason.notPaired
           : e.diskFull

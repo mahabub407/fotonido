@@ -1,6 +1,5 @@
 // End-to-end check: the real computer app + the phone page in a phone-sized, slowed-down browser.
-import chromiumPkg from '@sparticuz/chromium';
-import { chromium } from 'playwright-core';
+import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,9 +7,10 @@ import crypto from 'node:crypto';
 import jsQR from 'jsqr';
 import { PNG } from 'pngjs';
 
-const BIN = process.env.KMP_BIN || '/tmp/kmp';
-const ROOT = '/tmp/e2e';
-const OUT = process.env.SHOTS || '/tmp/e2e/shots';
+const here = path.dirname(new URL(import.meta.url).pathname);
+const BIN = process.env.KMP_BIN || path.join(here, '..', 'dist', 'keepmyphotos-test');
+const ROOT = process.env.E2E_DIR || '/tmp/kmp-e2e';
+const OUT = process.env.SHOTS || path.join(here, 'shots');
 const CFG = `${ROOT}/cfg`, BACKUP = `${ROOT}/backup`;
 fs.rmSync(CFG, { recursive: true, force: true });
 fs.rmSync(BACKUP, { recursive: true, force: true });
@@ -37,12 +37,17 @@ function backedUpHashes() {
 }
 
 await startServer();
-const browser = await chromium.launch({ executablePath: await chromiumPkg.executablePath(), args: chromiumPkg.args, headless: true });
+// CHROMIUM_PATH lets you use a browser you already have; otherwise Playwright's own.
+const browser = await chromium.launch({
+  headless: true,
+  executablePath: process.env.CHROMIUM_PATH || undefined,
+  args: process.env.CHROMIUM_PATH ? ['--no-sandbox', '--no-zygote', '--disable-gpu'] : [],
+});
 
 // ---- Computer page ----
 const desk = await browser.newPage({ viewport: { width: 1200, height: 860 } });
 await desk.goto('http://127.0.0.1:18764/');
-console.log('desk loaded'); await desk.waitForFunction(() => { const i = document.getElementById('qr'); return i && i.complete && i.naturalWidth > 0; }, null, {timeout: 20000});
+await desk.waitForFunction(() => { const i = document.getElementById('qr'); return i && i.complete && i.naturalWidth > 0; }, null, {timeout: 20000});
 await desk.screenshot({ path: `${OUT}/computer-start.png` });
 const qrB64 = await desk.evaluate(async () => {
   const r = await fetch(document.getElementById('qr').src); const b = new Uint8Array(await r.arrayBuffer());
@@ -79,6 +84,7 @@ async function choose(files) {
   const [fc] = await Promise.all([phone.waitForEvent('filechooser'), phone.tap('#pick-btn')]);
   await fc.setFiles(files);
 }
+if (!fs.existsSync(`${ROOT}/media`)) throw new Error(`Make test media first: python3 e2e/make_media.py ${ROOT}`);
 const media = fs.readdirSync(`${ROOT}/media`).map(f => `${ROOT}/media/${f}`);
 const start1 = Date.now();
 await choose(media);
@@ -111,10 +117,8 @@ await choose([vid2]);
 await phone.waitForFunction(() => parseFloat(document.getElementById('bar').style.width) >= 8, null, { timeout: 120000 });
 proc.kill('SIGKILL');
 const killedAt = Date.now();
-phone.on('console', m => console.log('phone console:', m.text()));
-const dbgTimer = setInterval(async () => { try { console.log('t+', ((Date.now()-killedAt)/1000).toFixed(0), JSON.stringify(await phone.evaluate(() => ({ d: document.getElementById('work-detail').textContent, b: document.getElementById('bar').style.width, scr: [...document.querySelectorAll('section')].filter(x=>!x.hidden).map(x=>x.id) })))); } catch (e) { console.log('dbg err', e.message); } }, 10000);
 await phone.waitForFunction(() => /Trying again|Can't reach/.test(document.getElementById('work-detail').textContent), null, { timeout: 200000 });
-console.log('phone noticed after', (Date.now() - killedAt) / 1000, 's'); clearInterval(dbgTimer);
+console.log('phone noticed after', (Date.now() - killedAt) / 1000, 's');
 await phone.screenshot({ path: `${OUT}/phone-6-retrying.png` });
 await new Promise(r => setTimeout(r, 4000));
 await startServer();

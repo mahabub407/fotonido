@@ -1,0 +1,113 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  computer:
+    name: Computer app (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: computer/go.mod
+      - name: Vet and test
+        working-directory: computer
+        run: |
+          go vet ./...
+          go test -race -count=1 ./...
+
+  phone-page:
+    name: Phone page in a slow phone-sized browser
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: computer/go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the computer app
+        run: cd computer && go build -o ../dist/keepmyphotos-test .
+      - name: Make test photos and videos
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-noto-core
+          pip install pillow
+          python3 e2e/make_media.py /tmp/kmp-e2e
+      - name: Run
+        working-directory: e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          node e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phone-page-screenshots
+          path: e2e/shots/
+
+  phone-app:
+    name: Phone app (tests and Android build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: computer/go.mod
+      - name: Build the computer app for the app's tests
+        run: cd computer && go build -o ../dist/keepmyphotos-test .
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.4
+          cache: true
+      - name: Analyze and test
+        working-directory: phone-app
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test test/engine_test.dart
+          # Screen pictures differ slightly between systems, so redraw them instead of comparing.
+          # A screen that overflows or throws still fails here.
+          flutter test --update-goldens test/screens_test.dart
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-screens
+          path: phone-app/test/screens/
+      - name: Build Android app
+        working-directory: phone-app
+        run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keepmyphotos-android
+          path: phone-app/build/app/outputs/flutter-apk/app-release.apk
+
+  iphone-app:
+    # macOS build machines cost more minutes on private repos, so this only runs when asked.
+    name: iPhone app (compile check, no signing)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.4
+      - name: Build
+        working-directory: phone-app
+        run: flutter build ios --release --no-codesign

@@ -42,12 +42,13 @@ as the original files (HEIC, JPG, MP4 and so on), so any photo viewer can open t
 ## Stages (a report after each)
 
 1. **Plan** (this file).
-2. **Computer app**: receives uploads with resume and hash checks, organises folders, shows
-   the QR code and a status page, remembers paired phones, finds itself again after the home
-   router hands it a new address (mDNS), starts with the computer if you tick a box.
-3. **Phone page and phone app**: the no-install page first, then the Flutter app with automatic
+2. **Computer app** (done): receives uploads with resume and hash checks, organises folders,
+   shows the QR code and a status page, remembers paired phones, starts with the computer if you
+   tick a box. If the home router hands it a new address, the app searches the home network for
+   it and recognises it by its certificate.
+3. **Phone page and phone app** (done): the no-install page first, then the Flutter app with automatic
    backup, Wi-Fi and charging rules, and free up space.
-4. **Testing and setup guide**: automated tests of both sides together (a real computer app
+4. **Testing and setup guide** (done, see TESTING.md and docs/): automated tests of both sides together (a real computer app
    receiving from the real phone code), a low-end phone profile check of the page, and setup
    steps in English and Bangla.
 5. **GitHub**: a private repo once Mahabub says yes, with no `.claude` files. GitHub's free

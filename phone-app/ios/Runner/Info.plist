@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Keepmyphotos</string>
+	<string>Keep My Photos</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -66,5 +66,24 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Keep My Photos copies your photos and videos to your own computer.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Keep My Photos needs this to remove photos you chose to free up space.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>The camera scans the QR code on your computer to connect.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Keep My Photos sends your photos to your computer on your home Wi-Fi.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+		<string>processing</string>
+	</array>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>org.keepmyphotos.backup</string>
+	</array>
+	<key>PHPhotoLibraryPreventAutomaticLimitedAccessAlert</key>
+	<true/>
 </dict>
 </plist>

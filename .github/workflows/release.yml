@@ -1,0 +1,45 @@
+name: release
+
+# Push a tag like v0.1.0 to build every download and attach it to a draft release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: computer/go.mod
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.4
+      - name: Computer downloads
+        run: |
+          sudo apt-get install -y -q zip
+          tools/package.sh "${GITHUB_REF_NAME}"
+      - name: Android app
+        working-directory: phone-app
+        run: |
+          flutter pub get
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/KeepMyPhotos-Android.apk
+          cd ../dist && sha256sum KeepMyPhotos-Android.apk >> SHA256SUMS.txt
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --draft --title "Keep My Photos $GITHUB_REF_NAME" \
+            --notes-file docs/release-notes.md \
+            dist/KeepMyPhotos-Windows.exe dist/KeepMyPhotos-Windows-ARM.exe dist/KeepMyPhotos-Mac.zip \
+            dist/keepmyphotos-linux-x64 dist/keepmyphotos-linux-arm64 dist/KeepMyPhotos-Android.apk dist/SHA256SUMS.txt

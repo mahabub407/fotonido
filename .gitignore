@@ -18,3 +18,4 @@ phone-app/ios/Flutter/Generated.xcconfig
 phone-app/ios/Flutter/flutter_export_environment.sh
 *.log
 .DS_Store
+phone-app/test/failures/

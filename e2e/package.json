@@ -1,0 +1,12 @@
+{
+  "name": "keepmyphotos-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Runs the real computer app and drives the phone page in a phone-sized, slowed-down browser.",
+  "scripts": { "test": "node e2e.mjs" },
+  "dependencies": {
+    "jsqr": "1.4.0",
+    "playwright": "1.63.0",
+    "pngjs": "7.0.0"
+  }
+}

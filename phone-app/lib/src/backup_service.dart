@@ -111,3 +111,37 @@ Future<RunResult> backupOnce({
     link.close();
   }
 }
+
+/// Stops the app and the background job from backing up at the same time.
+class RunLock {
+  RunLock(this.files);
+  final PhoneFiles files;
+  File get _f => File('${files.dir.path}/running.lock');
+
+  Future<bool> acquire() async {
+    try {
+      if (await _f.exists()) {
+        final age = DateTime.now().difference(await _f.lastModified());
+        if (age < const Duration(minutes: 12)) return false; // someone else is running
+      }
+      await files.dir.create(recursive: true);
+      await _f.writeAsString('${DateTime.now().millisecondsSinceEpoch}', flush: true);
+      return true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  /// Keeps the lock fresh during a long run.
+  Future<void> touch() async {
+    try {
+      await _f.setLastModified(DateTime.now());
+    } catch (_) {}
+  }
+
+  Future<void> release() async {
+    try {
+      await _f.delete();
+    } catch (_) {}
+  }
+}
