@@ -137,7 +137,6 @@ func (s *Server) PhoneHandler(secure bool) http.Handler {
 	})
 }
 
-
 func (s *Server) auth(next func(http.ResponseWriter, *http.Request, *Device)) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		tok := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")

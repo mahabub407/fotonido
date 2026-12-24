@@ -462,7 +462,7 @@ func (s *Store) finish(u *upload) (BeginResult, error) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return BeginResult{}, err
 	}
-	name := safeName(filepath.Base(strings.ReplaceAll(u.Meta.Name, "\\", "/")), "photo")
+	name := safeName(lastPart(u.Meta.Name), "photo")
 	dest, err := uniquePath(dir, name)
 	if err != nil {
 		return BeginResult{}, err
@@ -576,6 +576,15 @@ var reserved = map[string]bool{
 	"CON": true, "PRN": true, "AUX": true, "NUL": true,
 	"COM1": true, "COM2": true, "COM3": true, "COM4": true, "COM5": true, "COM6": true, "COM7": true, "COM8": true, "COM9": true,
 	"LPT1": true, "LPT2": true, "LPT3": true, "LPT4": true, "LPT5": true, "LPT6": true, "LPT7": true, "LPT8": true, "LPT9": true,
+}
+
+// lastPart keeps what follows the last / or \ in a phone-supplied name. It doesn't use
+// filepath.Base, which on Windows would read "a:" in "a:b.jpg" as a drive and drop it.
+func lastPart(name string) string {
+	if i := strings.LastIndexAny(name, `/\`); i >= 0 {
+		return name[i+1:]
+	}
+	return name
 }
 
 // safeName turns a phone-supplied name into one that is safe on Windows, macOS and Linux.
