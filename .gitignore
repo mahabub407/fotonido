@@ -1,0 +1,20 @@
+# Never commit Claude settings
+.claude/
+**/.claude/
+# Build output
+/dist/
+computer/keepmyphotos
+computer/keepmyphotos.exe
+e2e/node_modules/
+e2e/shots/
+phone-app/build/
+phone-app/.dart_tool/
+phone-app/.flutter-plugins
+phone-app/.flutter-plugins-dependencies
+phone-app/android/.gradle/
+phone-app/android/local.properties
+phone-app/ios/Pods/
+phone-app/ios/Flutter/Generated.xcconfig
+phone-app/ios/Flutter/flutter_export_environment.sh
+*.log
+.DS_Store

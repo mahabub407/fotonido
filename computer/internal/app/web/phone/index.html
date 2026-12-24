@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6f5c">
+<title>Keep My Photos</title>
+<link rel="icon" href="/icon.svg">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/phone.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="/icon.svg" alt="" width="32" height="32"><span>Keep My Photos</span></div>
+  <button type="button" id="lang" class="chip">বাংলা</button>
+</header>
+<main>
+  <!-- First time: give this phone a name -->
+  <section id="screen-pair" hidden>
+    <h1 data-t="welcome">Connect this phone</h1>
+    <p data-t="pairHelp">Your photos will be copied to</p>
+    <p class="computer" id="pair-computer"></p>
+    <label for="phone-name" data-t="nameLabel">Name for this phone</label>
+    <input id="phone-name" type="text" maxlength="40" autocomplete="off">
+    <button type="button" class="big" id="pair-btn" data-t="connect">Connect</button>
+    <p class="error" id="pair-error" hidden></p>
+  </section>
+
+  <!-- Not connected, and no QR code was scanned -->
+  <section id="screen-scan" hidden>
+    <h1 data-t="scanFirst">Scan the code first</h1>
+    <p data-t="scanFirstHelp">Open Keep My Photos on your computer, then point this phone's camera at the QR code on its screen.</p>
+  </section>
+
+  <!-- Ready to back up -->
+  <section id="screen-home" hidden>
+    <p class="muted" data-t="connectedTo">Connected to</p>
+    <p class="computer" id="home-computer"></p>
+    <button type="button" class="big" id="pick-btn" data-t="backup">Back up my photos</button>
+    <input type="file" id="picker" accept="image/*,video/*" multiple hidden>
+    <p class="muted" data-t="pickHelp">Choose the photos and videos to keep. Photos already on the computer are skipped.</p>
+    <p class="tip" data-t="appTip">For automatic backups, and to free up space on this phone, use the Keep My Photos app.</p>
+  </section>
+
+  <!-- Working -->
+  <section id="screen-work" hidden>
+    <h1 id="work-title" data-t="checking">Checking…</h1>
+    <div class="progress"><div id="bar"></div></div>
+    <p class="count"><span id="done-n">0</span> / <span id="total-n">0</span></p>
+    <p class="muted" id="work-detail"></p>
+    <p class="warn" data-t="keepOpen">Keep this page open and the screen on until it finishes.</p>
+    <button type="button" class="big secondary" id="stop-btn" data-t="stop">Stop</button>
+  </section>
+
+  <!-- Finished -->
+  <section id="screen-done" hidden>
+    <div class="tick" aria-hidden="true">✓</div>
+    <h1 id="done-title"></h1>
+    <p id="done-detail" class="muted"></p>
+    <button type="button" class="big" id="again-btn" data-t="more">Back up more</button>
+  </section>
+
+  <!-- Problem -->
+  <section id="screen-error" hidden>
+    <h1 data-t="problem">Something went wrong</h1>
+    <p id="error-text"></p>
+    <button type="button" class="big" id="retry-btn" data-t="tryAgain">Try again</button>
+    <button type="button" class="big secondary" id="home-btn" data-t="back">Back</button>
+  </section>
+</main>
+<footer><button type="button" class="link" id="forget-btn" data-t="forget">Disconnect this phone</button></footer>
+<script src="/phone.js"></script>
+</body>
+</html>

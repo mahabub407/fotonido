@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="admin-token" content="[[.Token]]">
+<title>Keep My Photos</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="/icon.svg" alt="" width="40" height="40"><span data-t="title">Keep My Photos</span></div>
+  <div class="lang">
+    <button type="button" id="lang-en" class="chip">English</button>
+    <button type="button" id="lang-bn" class="chip">বাংলা</button>
+  </div>
+</header>
+<main>
+  <section class="card qr-card">
+    <h1 data-t="scanTitle">Scan with your phone</h1>
+    <p class="muted" data-t="scanHelp">Open your phone's camera and point it at this code. Your phone must be on the same Wi-Fi as this computer.</p>
+    <img id="qr" alt="QR code to connect your phone" width="296" height="296">
+    <p class="small"><span data-t="address">Address</span>: <span id="address">…</span></p>
+    <p class="small muted" id="addr-other-wrap" hidden><span data-t="otherAddr">Not working? Try another network:</span> <select id="addr-select"></select></p>
+    <p class="small muted" id="no-net" hidden data-t="noNet">This computer isn't on a home network. Connect it to Wi-Fi or a cable.</p>
+  </section>
+
+  <section class="card status-card">
+    <h2 id="status-line" data-t="waiting">Waiting for your phone</h2>
+    <div class="progress" id="progress-wrap" hidden><div id="progress"></div></div>
+    <p class="big-number"><span id="count">0</span> <span data-t="photosSaved">photos and videos saved</span></p>
+    <p class="muted"><span id="size">0 MB</span> · <span id="free"></span></p>
+
+    <h3 data-t="folder">Saved in</h3>
+    <p class="folder" id="folder">…</p>
+    <div class="row">
+      <button type="button" class="btn primary" id="open-folder" data-t="openFolder">Open folder</button>
+      <button type="button" class="btn" id="change-folder" data-t="changeFolder">Change folder</button>
+    </div>
+    <form id="folder-form" hidden>
+      <label for="folder-input" data-t="folderPrompt">Type the full path of the folder to use from now on:</label>
+      <input id="folder-input" type="text" autocomplete="off">
+      <div class="row">
+        <button type="submit" class="btn primary" data-t="save">Save</button>
+        <button type="button" class="btn" id="folder-cancel" data-t="cancel">Cancel</button>
+      </div>
+      <p class="error" id="folder-error" hidden></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 data-t="phones">Phones</h2>
+    <p class="muted" id="no-phones" data-t="noPhones">No phones yet. Scan the code to add one.</p>
+    <ul id="phones" class="phones"></ul>
+  </section>
+
+  <section class="card">
+    <h2 data-t="settings">Settings</h2>
+    <label class="switch"><input type="checkbox" id="autostart"> <span data-t="autostart">Start Keep My Photos when this computer starts</span></label>
+    <label class="switch"><input type="checkbox" id="allow-browser"> <span data-t="allowBrowser">Let phones back up from the browser, without the app</span></label>
+    <p class="small muted" data-t="allowBrowserHelp">The browser way sends photos without encryption over your home Wi-Fi. The app always encrypts.</p>
+    <div class="row">
+      <button type="button" class="btn" id="new-code" data-t="newCode">Make a new QR code</button>
+      <button type="button" class="btn danger" id="quit" data-t="quit">Stop Keep My Photos</button>
+    </div>
+    <p class="small muted" data-t="newCodeHelp">A new code stops anyone who saw the old one from adding a phone. Phones already added keep working.</p>
+  </section>
+  <p class="small muted footer">Keep My Photos <span id="version">[[.Version]]</span> · <span data-t="keepOn">Keep this computer on and awake for backups to happen.</span></p>
+</main>
+<div id="stopped" class="overlay" hidden><div class="card"><h2 data-t="stopped">Keep My Photos has stopped.</h2><p data-t="stoppedHelp">Start it again from your apps to keep backing up.</p></div></div>
+<script src="/i18n.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>
