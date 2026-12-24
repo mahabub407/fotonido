@@ -36,6 +36,7 @@ func (s *Server) AdminHandler(port int) http.Handler {
 		w.Header().Set("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'")
 		w.Write(buf.Bytes())
 	})
+	mux.Handle("/i18n/", i18nHandler())
 	mux.HandleFunc("/admin/qr.png", s.adminOnly(s.qrPNG))
 	mux.HandleFunc("/admin/state", s.adminOnly(s.adminState))
 	mux.HandleFunc("/admin/settings", s.adminOnly(s.adminSettings))
@@ -183,7 +184,7 @@ func (s *Server) adminSettings(w http.ResponseWriter, r *http.Request) {
 		if req.AllowBrowser != nil {
 			c.AllowBrowser = *req.AllowBrowser
 		}
-		if req.Language != nil && (*req.Language == "en" || *req.Language == "bn") {
+		if req.Language != nil && (*req.Language == "" || Languages()[*req.Language]) {
 			c.Language = *req.Language
 		}
 		if req.ComputerName != nil {

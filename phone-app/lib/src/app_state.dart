@@ -2,6 +2,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'dart:ui' show Locale;
+
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -24,16 +26,17 @@ class AppState extends ChangeNotifier {
   int safe = 0;
   int total = 0;
   BackupEngine? _engine;
-  String _systemLang = 'en';
-
-  T get t => T(settings.lang.isNotEmpty ? settings.lang : _systemLang);
+  Locale _device = const Locale('en');
+  T t = T.english(const {});
   bool get paired => settings.computer != null;
   String get computerName => settings.computer?.name ?? '';
 
-  Future<void> load(String systemLang) async {
-    _systemLang = systemLang == 'bn' ? 'bn' : 'en';
+  Future<void> load(Locale device) async {
+    _device = device;
     files = PhoneFiles(await getApplicationSupportDirectory());
     settings = await files.loadSettings();
+    await T.loadLanguageList();
+    t = await T.load(settings.lang, device);
     final saved = SavedList(files.savedFile);
     await saved.load();
     safe = saved.items.length;
@@ -41,10 +44,21 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// [lang] is a language code, or '' to follow the phone.
   Future<void> setLang(String lang) async {
     settings.lang = lang;
+    t = await T.load(lang, _device);
     await files.saveSettings(settings);
     notifyListeners();
+  }
+
+  /// The phone's language changed while the app was open.
+  Future<void> deviceLocaleChanged(Locale device) async {
+    _device = device;
+    if (settings.lang.isEmpty) {
+      t = await T.load('', device);
+      notifyListeners();
+    }
   }
 
   Future<void> setChargingOnly(bool v) async {

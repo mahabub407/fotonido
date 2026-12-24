@@ -1,5 +1,6 @@
 // Draws each screen at a small phone's size, in English and Bangla, and saves pictures in
 // test/screens/. Run with --update-goldens to refresh them after changing a screen.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -27,10 +28,16 @@ Future<void> loadFont(String family, List<String> files) async {
   await loader.load();
 }
 
+late Map<String, String> enWords;
+
+Map<String, String> words(String code) =>
+    (jsonDecode(File('assets/i18n/$code.json').readAsStringSync()) as Map).cast<String, String>();
+
 FakeApp makeApp({String lang = 'en', bool paired = true}) {
   final app = FakeApp()
     ..loaded = true
     ..settings = PhoneSettings(lang: lang);
+  app.t = T(lang, words(lang), enWords);
   if (paired) {
     app.settings.computer = ComputerInfo(host: '192.168.1.20', port: 8766, fingerprint: 'a' * 64, name: 'Rina-PC');
     app.settings.lastRun = DateTime.now().subtract(const Duration(hours: 3)).millisecondsSinceEpoch;
@@ -42,7 +49,12 @@ Future<void> shot(WidgetTester tester, Widget w, String name) async {
   tester.view.physicalSize = const Size(720, 1480); // 360 x 740 at 2x, like a cheap Android phone
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(MaterialApp(debugShowCheckedModeBanner: false, theme: appTheme(), home: w));
+  final app = w is HomeScreen ? w.app : w is Root ? w.app : w is SettingsScreen ? w.app : w is NameScreen ? w.app : w is LanguageScreen ? w.app : null;
+  final rtl = app?.t.rtl ?? false;
+  await tester.pumpWidget(MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: appTheme(fontFamily: 'Roboto'),
+      home: Directionality(textDirection: rtl ? TextDirection.rtl : TextDirection.ltr, child: w)));
   await tester.pump(const Duration(milliseconds: 100));
   await tester.pump(const Duration(milliseconds: 400)); // let button colours finish changing
   await expectLater(find.byType(MaterialApp), matchesGoldenFile('screens/$name.png'));
@@ -53,12 +65,18 @@ Future<(bool, bool)> denied() async => (false, false);
 
 void main() {
   setUpAll(() async {
+    enWords = words('en');
+    T.languages = [
+      for (final l in (jsonDecode(File('assets/i18n/languages.json').readAsStringSync()) as List).cast<Map>())
+        LanguageInfo(l['code'] as String, l['name'] as String, l['english'] as String, l['rtl'] == true)
+    ];
     await loadFont('Roboto', ['Roboto-Regular.ttf', 'Roboto-Medium.ttf', 'Roboto-Bold.ttf']);
     await loadFont('MaterialIcons', ['MaterialIcons-Regular.otf']);
     await loadFont('Noto Sans Bengali', ['NotoSansBengali-Regular.ttf', 'NotoSansBengali-Bold.ttf']);
+    await loadFont('Noto Sans Arabic', ['NotoNaskhArabic-Regular.ttf', 'NotoNaskhArabic-Bold.ttf']);
   });
 
-  for (final lang in ['en', 'bn']) {
+  for (final lang in ['en', 'es', 'ar']) {
     testWidgets('welcome $lang', (t) async {
       await shot(t, Root(app: makeApp(lang: lang, paired: false)), '1-welcome-$lang');
     });
@@ -112,11 +130,15 @@ void main() {
     await shot(t, SettingsScreen(app: makeApp()), '7-settings-en');
   });
 
-  test('every word has a Bangla version', () {
-    final en = T('en');
-    // T falls back to English, so check the table directly.
-    for (final key in ['welcomeTitle', 'backupNow', 'freeUp', 'offline', 'freeOffer', 'disconnectConfirm']) {
-      expect(T('bn')(key), isNot(en(key)));
+  testWidgets('language list', (t) async {
+    await shot(t, LanguageScreen(app: makeApp()), '8-languages-en');
+  });
+
+  test('the app has the same translations as the computer app', () {
+    final shared = Directory('../computer/internal/app/web/i18n').listSync().whereType<File>().where((f) => f.path.endsWith('.json'));
+    for (final f in shared) {
+      final name = f.uri.pathSegments.last;
+      expect(File('assets/i18n/$name').readAsStringSync(), f.readAsStringSync(), reason: 'run tools/sync_i18n.sh ($name)');
     }
   });
 }

@@ -120,6 +120,7 @@ func (s *Server) PhoneHandler(secure bool) http.Handler {
 	static, _ := fs.Sub(webFS, "web/phone")
 	files := http.FileServer(http.FS(static))
 	mux.Handle("/", files)
+	mux.Handle("/i18n/", i18nHandler())
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if !isLocalRequest(r.RemoteAddr) {
 			http.Error(w, "Keep My Photos only talks to devices on your home network.", http.StatusForbidden)
@@ -337,6 +338,26 @@ func (s *Server) Recent() []recentItem {
 		if r.At >= cut {
 			out = append(out, r)
 		}
+	}
+	return out
+}
+
+// i18nHandler serves the translations shared by the phone page and the computer page.
+func i18nHandler() http.Handler {
+	sub, _ := fs.Sub(webFS, "web/i18n")
+	return http.StripPrefix("/i18n/", http.FileServer(http.FS(sub)))
+}
+
+// Languages lists the language codes there are translations for.
+func Languages() map[string]bool {
+	b, _ := fs.ReadFile(webFS, "web/i18n/languages.json")
+	var list []struct {
+		Code string `json:"code"`
+	}
+	_ = json.Unmarshal(b, &list)
+	out := map[string]bool{}
+	for _, l := range list {
+		out[l.Code] = true
 	}
 	return out
 }

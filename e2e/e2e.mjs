@@ -88,7 +88,7 @@ if (!fs.existsSync(`${ROOT}/media`)) throw new Error(`Make test media first: pyt
 const media = fs.readdirSync(`${ROOT}/media`).map(f => `${ROOT}/media/${f}`);
 const start1 = Date.now();
 await choose(media);
-await phone.waitForFunction(() => document.getElementById('done-n') && +document.getElementById('done-n').textContent >= 3, null, { timeout: 60000 });
+await phone.waitForFunction(() => parseInt(document.getElementById('pct').textContent, 10) >= 15, null, { timeout: 60000 });
 await phone.screenshot({ path: `${OUT}/phone-3-copying.png` });
 await phone.waitForSelector('#screen-done:not([hidden])', { timeout: 180000 });
 await phone.screenshot({ path: `${OUT}/phone-4-done.png` });
@@ -98,7 +98,7 @@ ok('Page memory stays small while sending a 25 MB video', heap < 30e6, `${(heap 
 let have = backedUpHashes();
 const allThere = media.every(f => have.has(sha(f)));
 ok(`All ${media.length} files arrived byte for byte`, allThere, `${secs1.toFixed(1)} s for ${(media.reduce((a, f) => a + fs.statSync(f).size, 0) / 1e6).toFixed(0)} MB`);
-ok('Done message names the computer', /safe on/.test(await phone.textContent('#done-title')), await phone.textContent('#done-title'));
+ok('Done message names the computer', /safe on/.test(await phone.textContent('#done-detail')), await phone.textContent('#done-detail'));
 
 // Same photos again: nothing should be sent twice.
 await phone.tap('#again-btn');
@@ -106,7 +106,7 @@ const before = have.size;
 const start2 = Date.now();
 await choose(media);
 await phone.waitForSelector('#screen-done:not([hidden])', { timeout: 60000 });
-ok('Choosing the same photos again sends nothing', backedUpHashes().size === before, `${((Date.now() - start2) / 1000).toFixed(1)} s; says "${await phone.textContent('#done-title')}"`);
+ok('Choosing the same photos again sends nothing', backedUpHashes().size === before, `${((Date.now() - start2) / 1000).toFixed(1)} s; says "${await phone.textContent('#done-detail')}"`);
 await phone.screenshot({ path: `${OUT}/phone-5-already-safe.png` });
 
 // Wi-Fi drops / computer restarts in the middle of a video.
@@ -114,7 +114,7 @@ await phone.tap('#again-btn');
 await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 40, downloadThroughput: 1e6, uploadThroughput: 2e6 / 8 });
 const vid2 = `${ROOT}/media2/VID_2002.mp4`;
 await choose([vid2]);
-await phone.waitForFunction(() => parseFloat(document.getElementById('bar').style.width) >= 8, null, { timeout: 120000 });
+await phone.waitForFunction(() => parseInt(document.getElementById('pct').textContent, 10) >= 8, null, { timeout: 120000 });
 proc.kill('SIGKILL');
 const killedAt = Date.now();
 await phone.waitForFunction(() => /Trying again|Can't reach/.test(document.getElementById('work-detail').textContent), null, { timeout: 200000 });
@@ -130,9 +130,18 @@ ok('No half-sent files left behind', partial.length === 0, partial.join(','));
 
 // Bangla
 await phone.tap('#again-btn');
-await phone.tap('#lang');
-await phone.screenshot({ path: `${OUT}/phone-7-home-bangla.png` });
-ok('Bangla button switches the page', (await phone.textContent('#pick-btn')).includes('ব্যাকআপ'));
+await phone.tap('#menu-btn');
+await phone.screenshot({ path: `${OUT}/phone-7-settings.png` });
+const langCount = await phone.locator('#lang-select option').count();
+await phone.selectOption('#lang-select', 'es');
+await phone.waitForFunction(() => document.documentElement.lang === 'es');
+await phone.tap('#sheet-close');
+await phone.screenshot({ path: `${OUT}/phone-8-home-spanish.png` });
+ok('Language setting switches the page', (await phone.textContent('#pick-btn')) !== 'Back up photos', `${langCount - 1} languages; button says "${await phone.textContent('#pick-btn')}"`);
+await phone.selectOption('#lang-select', 'ar').catch(() => {});
+await phone.evaluate(() => KMPi18n.use('ar'));
+ok('Right-to-left languages flip the page', (await phone.evaluate(() => document.documentElement.dir)) === 'rtl');
+await phone.evaluate(() => { localStorage.removeItem('kmp-lang'); return KMPi18n.use(''); });
 
 // Computer page after the backup
 const desk2 = await browser.newPage({ viewport: { width: 1200, height: 860 } });
@@ -140,17 +149,19 @@ await desk2.goto('http://127.0.0.1:18764/');
 await desk2.waitForFunction(() => document.querySelectorAll('#phones li').length > 0);
 await desk2.screenshot({ path: `${OUT}/computer-after.png` });
 ok('Computer page lists the phone and the count', (await desk2.textContent('#count')) === String(media.length + 1));
-await desk2.click('#lang-bn');
-await desk2.screenshot({ path: `${OUT}/computer-bangla.png` });
+await desk2.selectOption('#lang-select', 'fr');
+await desk2.waitForFunction(() => document.documentElement.lang === 'fr');
+await desk2.screenshot({ path: `${OUT}/computer-french.png` });
+await desk2.selectOption('#lang-select', '');
+await desk2.waitForFunction(() => document.documentElement.lang === 'en');
 
 // Removing the phone on the computer stops it.
-await desk2.click('#lang-en');
 desk2.once('dialog', d => d.accept());
 await desk2.click('#phones li button');
 await new Promise(r => setTimeout(r, 500));
 await choose([media[0]]);
 await phone.waitForSelector('#screen-error:not([hidden])', { timeout: 30000 });
-ok('A removed phone is told to scan again', /isn't connected|আর যুক্ত নেই/.test(await phone.textContent('#error-text')));
+ok('A removed phone is told to scan again', /disconnected/.test(await phone.textContent('#error-text')));
 
 await browser.close();
 proc.kill();

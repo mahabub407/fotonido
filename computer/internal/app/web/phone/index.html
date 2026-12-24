@@ -3,72 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f6f5c">
+<meta name="theme-color" content="#ffffff">
 <title>Keep My Photos</title>
 <link rel="icon" href="/icon.svg">
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/phone.css">
 </head>
 <body>
-<header>
-  <div class="brand"><img src="/icon.svg" alt="" width="32" height="32"><span>Keep My Photos</span></div>
-  <button type="button" id="lang" class="chip">বাংলা</button>
+<header class="bar">
+  <div class="brand"><img src="/icon.svg" alt="" width="28" height="28"><span>Keep My Photos</span></div>
+  <button type="button" id="menu-btn" class="icon-btn" aria-label="Settings">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+  </button>
 </header>
+
 <main>
-  <!-- First time: give this phone a name -->
-  <section id="screen-pair" hidden>
-    <h1 data-t="welcome">Connect this phone</h1>
-    <p data-t="pairHelp">Your photos will be copied to</p>
-    <p class="computer" id="pair-computer"></p>
-    <label for="phone-name" data-t="nameLabel">Name for this phone</label>
+  <!-- First time: name this phone -->
+  <section id="screen-pair" class="screen" hidden>
+    <div class="hero-icon"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path fill="currentColor" d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 4v14h10V5H7zm5 15.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg></div>
+    <h1 data-t="connectTitle">Connect this phone</h1>
+    <p class="lead" id="pair-body"></p>
+    <label for="phone-name" data-t="phoneName">Phone name</label>
     <input id="phone-name" type="text" maxlength="40" autocomplete="off">
-    <button type="button" class="big" id="pair-btn" data-t="connect">Connect</button>
+    <button type="button" class="btn primary" id="pair-btn" data-t="connect">Connect</button>
     <p class="error" id="pair-error" hidden></p>
   </section>
 
   <!-- Not connected, and no QR code was scanned -->
-  <section id="screen-scan" hidden>
-    <h1 data-t="scanFirst">Scan the code first</h1>
-    <p data-t="scanFirstHelp">Open Keep My Photos on your computer, then point this phone's camera at the QR code on its screen.</p>
+  <section id="screen-scan" class="screen" hidden>
+    <div class="hero-icon"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path fill="currentColor" d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5zm9-2h2v2h-2v-2zm2 2h2v2h-2v-2zm-2 2h2v3h-2v-3zm4 0h3v3h-3v-3zm1-4h2v3h-2v-3z"/></svg></div>
+    <h1 data-t="scanFirstTitle">Scan the code on your computer</h1>
+    <p class="lead" data-t="scanFirstBody"></p>
   </section>
 
   <!-- Ready to back up -->
-  <section id="screen-home" hidden>
-    <p class="muted" data-t="connectedTo">Connected to</p>
-    <p class="computer" id="home-computer"></p>
-    <button type="button" class="big" id="pick-btn" data-t="backup">Back up my photos</button>
+  <section id="screen-home" class="screen" hidden>
+    <div class="card status">
+      <span class="dot ok"></span>
+      <div class="strong" id="home-computer"></div>
+    </div>
+    <div class="ring-wrap"><svg viewBox="0 0 120 120" class="ring" aria-hidden="true"><circle cx="60" cy="60" r="52" class="ring-bg"/></svg>
+      <div class="ring-center"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="currentColor" d="M19.4 10a7.5 7.5 0 0 0-14.3-2A6 6 0 0 0 6 20h13a5 5 0 0 0 .4-10zM13 13v4h-2v-4H8l4-4 4 4h-3z"/></svg></div>
+    </div>
+    <button type="button" class="btn primary" id="pick-btn" data-t="backUpPhotos">Back up photos</button>
     <input type="file" id="picker" accept="image/*,video/*" multiple hidden>
-    <p class="muted" data-t="pickHelp">Choose the photos and videos to keep. Photos already on the computer are skipped.</p>
-    <p class="tip" data-t="appTip">For automatic backups, and to free up space on this phone, use the Keep My Photos app.</p>
+    <p class="muted center" data-t="pickHelp"></p>
+    <div class="note"><span data-t="appTip"></span></div>
   </section>
 
   <!-- Working -->
-  <section id="screen-work" hidden>
-    <h1 id="work-title" data-t="checking">Checking…</h1>
-    <div class="progress"><div id="bar"></div></div>
-    <p class="count"><span id="done-n">0</span> / <span id="total-n">0</span></p>
-    <p class="muted" id="work-detail"></p>
-    <p class="warn" data-t="keepOpen">Keep this page open and the screen on until it finishes.</p>
-    <button type="button" class="big secondary" id="stop-btn" data-t="stop">Stop</button>
+  <section id="screen-work" class="screen" hidden>
+    <div class="ring-wrap"><svg viewBox="0 0 120 120" class="ring" aria-hidden="true"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="ring"/></svg>
+      <div class="ring-center"><div class="pct" id="pct">0%</div></div>
+    </div>
+    <h1 id="work-title" class="center" data-t="checking">Checking…</h1>
+    <p class="muted center" id="work-count"></p>
+    <p class="file center" id="work-detail"></p>
+    <p class="hint center" data-t="keepOpen"></p>
+    <button type="button" class="btn secondary" id="stop-btn" data-t="stop">Stop</button>
   </section>
 
   <!-- Finished -->
-  <section id="screen-done" hidden>
-    <div class="tick" aria-hidden="true">✓</div>
-    <h1 id="done-title"></h1>
-    <p id="done-detail" class="muted"></p>
-    <button type="button" class="big" id="again-btn" data-t="more">Back up more</button>
+  <section id="screen-done" class="screen" hidden>
+    <div class="ring-wrap"><svg viewBox="0 0 120 120" class="ring done" aria-hidden="true"><circle cx="60" cy="60" r="52" class="ring-fg full"/></svg>
+      <div class="ring-center ok"><svg viewBox="0 0 24 24" width="52" height="52" aria-hidden="true"><path fill="currentColor" d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg></div>
+    </div>
+    <h1 id="done-title" class="center"></h1>
+    <p id="done-detail" class="muted center"></p>
+    <button type="button" class="btn primary" id="again-btn" data-t="backUpMore">Back up more</button>
   </section>
 
   <!-- Problem -->
-  <section id="screen-error" hidden>
-    <h1 data-t="problem">Something went wrong</h1>
-    <p id="error-text"></p>
-    <button type="button" class="big" id="retry-btn" data-t="tryAgain">Try again</button>
-    <button type="button" class="big secondary" id="home-btn" data-t="back">Back</button>
+  <section id="screen-error" class="screen" hidden>
+    <div class="hero-icon warn"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path fill="currentColor" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg></div>
+    <h1 data-t="errorTitle">Something went wrong</h1>
+    <p class="lead" id="error-text"></p>
+    <button type="button" class="btn primary" id="retry-btn" data-t="tryAgain">Try again</button>
+    <button type="button" class="btn secondary" id="home-btn" data-t="back">Back</button>
   </section>
 </main>
-<footer><button type="button" class="link" id="forget-btn" data-t="forget">Disconnect this phone</button></footer>
+
+<!-- Settings sheet -->
+<div id="sheet" class="sheet-bg" hidden>
+  <div class="sheet" role="dialog" aria-labelledby="sheet-title">
+    <h2 id="sheet-title" data-t="settings">Settings</h2>
+    <label for="lang-select" data-t="language">Language</label>
+    <select id="lang-select"></select>
+    <button type="button" class="btn danger-outline" id="forget-btn" data-t="disconnect">Disconnect</button>
+    <button type="button" class="btn secondary" id="sheet-close" data-t="ok">OK</button>
+  </div>
+</div>
+<script src="/i18n/i18n.js"></script>
 <script src="/phone.js"></script>
 </body>
 </html>

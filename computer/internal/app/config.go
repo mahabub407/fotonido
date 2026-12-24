@@ -31,7 +31,7 @@ type Settings struct {
 	BackupDir    string    `json:"backupDir"`
 	PairSecret   string    `json:"pairSecret"`
 	AllowBrowser bool      `json:"allowBrowser"`
-	Language     string    `json:"language"` // "en" or "bn"
+	Language     string    `json:"language"` // a code from web/i18n/languages.json, or "" to follow the browser
 	Devices      []*Device `json:"devices"`
 	ComputerName string    `json:"computerName"`
 }
@@ -87,9 +87,6 @@ func LoadConfig(dir string) (*Config, error) {
 	}
 	if c.s.PairSecret == "" {
 		c.s.PairSecret = randomToken(16)
-	}
-	if c.s.Language == "" {
-		c.s.Language = "en"
 	}
 	if c.s.ComputerName == "" {
 		if h, err := os.Hostname(); err == nil {
