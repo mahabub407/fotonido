@@ -94,10 +94,18 @@ check by a native speaker: corrections are welcome in `computer/internal/app/web
 | Phone app | `phone-app/` | Flutter 3.50 | `flutter test` |
 
 ```bash
-tools/package.sh v0.1.0            # computer downloads for every system, into dist/
-cd computer && go build -o ../dist/fotonido-test .   # needed by the app's tests
-cd phone-app && flutter test && flutter build apk --release
+tools/package.sh v0.1.0                                # computer downloads for every system, into dist/
+(cd computer && go build -o ../dist/fotonido-test .)   # needed by the app's tests
+(cd phone-app && flutter test && flutter build apk --release)
 ```
+
+To try the computer app without touching a real install:
+
+```bash
+cd computer && go run . --config /tmp/fotonido-dev --backup-dir /tmp/fotonido-photos
+```
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the full steps for each part, including the browser test.
 
 The computer app depends only on Go's standard library, `golang.org/x/sys` and `rsc.io/qr`.
 
@@ -113,6 +121,21 @@ The computer app depends only on Go's standard library, `golang.org/x/sys` and `
 
 The QR code holds `http://<computer>:8765/#k=<secret>&fp=<certificate SHA-256>&s=8766&n=<name>`.
 The part after `#` never leaves the phone in a web request.
+
+## Contributing
+
+Help is welcome, and much of it needs no programming:
+
+- **Check a translation.** 32 of the 33 languages were machine-translated. If you speak one of
+  them, fixing what sounds wrong is a great first pull request.
+- **Try it on a real phone** and report what happens, using the [checklist](TESTING.md#on-real-phones).
+- **Pick up an issue** labelled
+  [`good first issue`](../../issues?q=is%3Aopen+label%3A%22good+first+issue%22). Each one says
+  where the code is and how to test the change.
+
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). Everyone taking part follows the
+[code of conduct](CODE_OF_CONDUCT.md). Security problems go to the
+[Security tab](../../security/advisories/new), not a public issue.
 
 ## License
 

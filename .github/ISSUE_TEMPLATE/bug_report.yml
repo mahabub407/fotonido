@@ -1,0 +1,46 @@
+name: Something doesn't work
+description: A backup fails, a screen looks wrong, or the app does something unexpected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please don't attach your own photos or your computer's log if they show private information.
+        For a security problem, use the Security tab instead of a public issue.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options:
+        - Computer app
+        - Phone page in the browser (no app)
+        - Android app
+        - iPhone app
+        - Website or setup guide
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      placeholder: |
+        1. Open the computer app
+        2. Scan the code with the phone
+        3. ...
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Fotonido version, computer system (for example Windows 11), phone and its system (for example Pixel 7, Android 15).
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (optional)
+      description: The computer app keeps fotonido.log in its settings folder. Paste only the lines around the problem, and remove file names you'd rather not share.
+      render: text

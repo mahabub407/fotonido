@@ -1,0 +1,25 @@
+name: Translation fix
+description: A sentence in your language is wrong, unclear or sounds machine-made.
+labels: [translation]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: For example Bangla (bn)
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong
+      description: Copy the sentence as it appears, say where you saw it, and how it should read.
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to fix it yourself?
+      description: The sentences are in computer/internal/app/web/i18n/. CONTRIBUTING.md explains how.
+      options:
+        - label: Yes, I'll send a pull request.
