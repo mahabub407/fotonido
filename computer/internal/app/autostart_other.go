@@ -36,10 +36,25 @@ func SetAutostart(on bool) error {
 	if err != nil {
 		return err
 	}
-	q := `"` + strings.ReplaceAll(exe, `"`, `\"`) + `"`
-	entry := "[Desktop Entry]\nType=Application\nName=Fotonido\nExec=" + q + " --background\nX-GNOME-Autostart-enabled=true\n"
 	if err := os.MkdirAll(filepath.Dir(desktopPath()), 0o755); err != nil {
 		return err
 	}
-	return os.WriteFile(desktopPath(), []byte(entry), 0o644)
+	return os.WriteFile(desktopPath(), []byte(desktopEntry(exe)), 0o644)
+}
+
+// Exec is parsed twice: as a desktop-entry string, then as a quoted argument.
+// A literal backslash therefore needs four backslashes in the file.
+var desktopExecEscapes = strings.NewReplacer(
+	`\`, `\\\\`, `"`, `\\"`, "$", `\\$`, "`", "\\\\`", "%", "%%",
+	"\n", `\n`, "\r", `\r`, "\t", `\t`,
+)
+
+func desktopEntry(exe string) string {
+	command := `"` + desktopExecEscapes.Replace(exe) + `"`
+	// GLib checks that the first word exists before expanding %% to %.
+	// Keep percent paths in an argument to env, which invokes them without a shell.
+	if strings.Contains(exe, "%") {
+		command = "/usr/bin/env " + command
+	}
+	return "[Desktop Entry]\nType=Application\nName=Fotonido\nExec=" + command + " --background\nX-GNOME-Autostart-enabled=true\n"
 }
